@@ -32,7 +32,10 @@ $routes->setAutoRoute(true);
 // route since we don't have to scan directories.
 $routes->get('/', 'Home::index');
 $routes->post('login','Login::index');
+$routes->get("logout/(:num)", "Logout::index/$1", ['filter' => 'authFilter']);
+$routes->get("users/(:num)", "Users::index/$1", ['filter' => 'authFilter']);
 
+// $routes->get('notice/detail/(:num)', 'FrontEnd\NewsController::noticeDetails/$1');
 
 /**
  * --------------------------------------------------------------------
