@@ -12,8 +12,9 @@ class Logout extends BaseController
     public function index($userId){
             http_response_code(200);
             $resData = [
-                'error' => true,
+                'error' => false,
                 'msg' => "Log-out successfully!!",
+                'user_id' => $userId,
                 'status' => http_response_code(200)
             ];
             return $this->response->setJSON($resData);
