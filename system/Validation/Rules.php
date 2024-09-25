@@ -1,444 +1,460 @@
 <?php
 
+declare(strict_types=1);
+
 /**
- * CodeIgniter
+ * This file is part of CodeIgniter 4 framework.
  *
- * An open source application development framework for PHP
+ * (c) CodeIgniter Foundation <admin@codeigniter.com>
  *
- * This content is released under the MIT License (MIT)
- *
- * Copyright (c) 2014-2019 British Columbia Institute of Technology
- * Copyright (c) 2019-2020 CodeIgniter Foundation
- *
- * Permission is hereby granted, free of charge, to any person obtaining a copy
- * of this software and associated documentation files (the "Software"), to deal
- * in the Software without restriction, including without limitation the rights
- * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- * copies of the Software, and to permit persons to whom the Software is
- * furnished to do so, subject to the following conditions:
- *
- * The above copyright notice and this permission notice shall be included in
- * all copies or substantial portions of the Software.
- *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
- * THE SOFTWARE.
- *
- * @package    CodeIgniter
- * @author     CodeIgniter Dev Team
- * @copyright  2019-2020 CodeIgniter Foundation
- * @license    https://opensource.org/licenses/MIT	MIT License
- * @link       https://codeigniter.com
- * @since      Version 4.0.0
- * @filesource
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
  */
 
 namespace CodeIgniter\Validation;
 
+use CodeIgniter\Helpers\Array\ArrayHelper;
 use Config\Database;
+use InvalidArgumentException;
 
 /**
  * Validation Rules.
  *
- * @package CodeIgniter\Validation
+ * @see \CodeIgniter\Validation\RulesTest
  */
 class Rules
 {
-	//--------------------------------------------------------------------
+    /**
+     * The value does not match another field in $data.
+     *
+     * @param string|null $str
+     * @param array       $data Other field/value pairs
+     */
+    public function differs($str, string $field, array $data): bool
+    {
+        if (str_contains($field, '.')) {
+            return $str !== dot_array_search($field, $data);
+        }
 
-	/**
-	 * The value does not match another field in $data.
-	 *
-	 * @param string $str
-	 * @param string $field
-	 * @param array  $data  Other field/value pairs
-	 *
-	 * @return boolean
-	 */
-	public function differs(string $str = null, string $field, array $data): bool
-	{
-		return array_key_exists($field, $data) && $str !== $data[$field];
-	}
+        return array_key_exists($field, $data) && $str !== $data[$field];
+    }
 
-	//--------------------------------------------------------------------
+    /**
+     * Equals the static value provided.
+     *
+     * @param string|null $str
+     */
+    public function equals($str, string $val): bool
+    {
+        if (! is_string($str) && $str !== null) {
+            $str = (string) $str;
+        }
 
-	/**
-	 * Equals the static value provided.
-	 *
-	 * @param string $str
-	 * @param string $val
-	 *
-	 * @return boolean
-	 */
-	public function equals(string $str = null, string $val): bool
-	{
-		return $str === $val;
-	}
+        return $str === $val;
+    }
 
-	//--------------------------------------------------------------------
+    /**
+     * Returns true if $str is $val characters long.
+     * $val = "5" (one) | "5,8,12" (multiple values)
+     *
+     * @param string|null $str
+     */
+    public function exact_length($str, string $val): bool
+    {
+        if (! is_string($str) && $str !== null) {
+            $str = (string) $str;
+        }
 
-	/**
-	 * Returns true if $str is $val characters long.
-	 * $val = "5" (one) | "5,8,12" (multiple values)
-	 *
-	 * @param string $str
-	 * @param string $val
-	 *
-	 * @return boolean
-	 */
-	public function exact_length(string $str = null, string $val): bool
-	{
-		$val = explode(',', $val);
-		foreach ($val as $tmp)
-		{
-			if (is_numeric($tmp) && (int)$tmp === mb_strlen($str))
-			{
-				return true;
-			}
-		}
+        $val = explode(',', $val);
 
-		return false;
-	}
+        foreach ($val as $tmp) {
+            if (is_numeric($tmp) && (int) $tmp === mb_strlen($str ?? '')) {
+                return true;
+            }
+        }
 
-	//--------------------------------------------------------------------
+        return false;
+    }
 
-	/**
-	 * Greater than
-	 *
-	 * @param string $str
-	 * @param string $min
-	 *
-	 * @return boolean
-	 */
-	public function greater_than(string $str = null, string $min): bool
-	{
-		return is_numeric($str) && $str > $min;
-	}
+    /**
+     * Greater than
+     *
+     * @param string|null $str
+     */
+    public function greater_than($str, string $min): bool
+    {
+        if (! is_string($str) && $str !== null) {
+            $str = (string) $str;
+        }
 
-	//--------------------------------------------------------------------
+        return is_numeric($str) && $str > $min;
+    }
 
-	/**
-	 * Equal to or Greater than
-	 *
-	 * @param string $str
-	 * @param string $min
-	 *
-	 * @return boolean
-	 */
-	public function greater_than_equal_to(string $str = null, string $min): bool
-	{
-		return is_numeric($str) && $str >= $min;
-	}
+    /**
+     * Equal to or Greater than
+     *
+     * @param string|null $str
+     */
+    public function greater_than_equal_to($str, string $min): bool
+    {
+        if (! is_string($str) && $str !== null) {
+            $str = (string) $str;
+        }
 
-	//--------------------------------------------------------------------
+        return is_numeric($str) && $str >= $min;
+    }
 
-	/**
-	 * Checks the database to see if the given value exist.
-	 * Can ignore records by field/value to filter (currently
-	 * accept only one filter).
-	 *
-	 * Example:
-	 *    is_not_unique[table.field,where_field,where_value]
-	 *    is_not_unique[menu.id,active,1]
-	 *
-	 * @param string $str
-	 * @param string $field
-	 * @param array  $data
-	 *
-	 * @return boolean
-	 */
-	public function is_not_unique(string $str = null, string $field, array $data): bool
-	{
-		// Grab any data for exclusion of a single row.
-		list($field, $where_field, $where_value) = array_pad(explode(',', $field), 3, null);
+    /**
+     * Checks the database to see if the given value exist.
+     * Can ignore records by field/value to filter (currently
+     * accept only one filter).
+     *
+     * Example:
+     *    is_not_unique[table.field,where_field,where_value]
+     *    is_not_unique[menu.id,active,1]
+     *
+     * @param string|null $str
+     */
+    public function is_not_unique($str, string $field, array $data): bool
+    {
+        if (! is_string($str) && $str !== null) {
+            $str = (string) $str;
+        }
 
-		// Break the table and field apart
-		sscanf($field, '%[^.].%[^.]', $table, $field);
+        // Grab any data for exclusion of a single row.
+        [$field, $whereField, $whereValue] = array_pad(
+            explode(',', $field),
+            3,
+            null
+        );
 
-		$db = Database::connect($data['DBGroup'] ?? null);
+        // Break the table and field apart
+        sscanf($field, '%[^.].%[^.]', $table, $field);
 
-		$row = $db->table($table)
-				  ->select('1')
-				  ->where($field, $str)
-				  ->limit(1);
+        $row = Database::connect($data['DBGroup'] ?? null)
+            ->table($table)
+            ->select('1')
+            ->where($field, $str)
+            ->limit(1);
 
-		if (! empty($where_field) && ! empty($where_value))
-		{
-			$row = $row->where($where_field, $where_value);
-		}
+        if (
+            $whereField !== null && $whereField !== ''
+            && $whereValue !== null && $whereValue !== ''
+            && ! preg_match('/^\{(\w+)\}$/', $whereValue)
+        ) {
+            $row = $row->where($whereField, $whereValue);
+        }
 
-		return (bool) ($row->get()
-						->getRow() !== null);
-	}
+        return $row->get()->getRow() !== null;
+    }
 
-	//--------------------------------------------------------------------
+    /**
+     * Value should be within an array of values
+     *
+     * @param string|null $value
+     */
+    public function in_list($value, string $list): bool
+    {
+        if (! is_string($value) && $value !== null) {
+            $value = (string) $value;
+        }
 
-	/**
-	 * Value should be within an array of values
-	 *
-	 * @param string $value
-	 * @param string $list
-	 *
-	 * @return boolean
-	 */
-	public function in_list(string $value = null, string $list): bool
-	{
-		$list = explode(',', $list);
-		$list = array_map(function ($value) {
-			return trim($value);
-		}, $list);
-		return in_array($value, $list, true);
-	}
+        $list = array_map(trim(...), explode(',', $list));
 
-	//--------------------------------------------------------------------
+        return in_array($value, $list, true);
+    }
 
-	/**
-	 * Checks the database to see if the given value is unique. Can
-	 * ignore a single record by field/value to make it useful during
-	 * record updates.
-	 *
-	 * Example:
-	 *    is_unique[table.field,ignore_field,ignore_value]
-	 *    is_unique[users.email,id,5]
-	 *
-	 * @param string $str
-	 * @param string $field
-	 * @param array  $data
-	 *
-	 * @return boolean
-	 */
-	public function is_unique(string $str = null, string $field, array $data): bool
-	{
-		// Grab any data for exclusion of a single row.
-		list($field, $ignoreField, $ignoreValue) = array_pad(explode(',', $field), 3, null);
+    /**
+     * Checks the database to see if the given value is unique. Can
+     * ignore a single record by field/value to make it useful during
+     * record updates.
+     *
+     * Example:
+     *    is_unique[table.field,ignore_field,ignore_value]
+     *    is_unique[users.email,id,5]
+     *
+     * @param string|null $str
+     */
+    public function is_unique($str, string $field, array $data): bool
+    {
+        if (! is_string($str) && $str !== null) {
+            $str = (string) $str;
+        }
 
-		// Break the table and field apart
-		sscanf($field, '%[^.].%[^.]', $table, $field);
+        [$field, $ignoreField, $ignoreValue] = array_pad(
+            explode(',', $field),
+            3,
+            null
+        );
 
-		$db = Database::connect($data['DBGroup'] ?? null);
+        sscanf($field, '%[^.].%[^.]', $table, $field);
 
-		$row = $db->table($table)
-				  ->select('1')
-				  ->where($field, $str)
-				  ->limit(1);
+        $row = Database::connect($data['DBGroup'] ?? null)
+            ->table($table)
+            ->select('1')
+            ->where($field, $str)
+            ->limit(1);
 
-		if (! empty($ignoreField) && ! empty($ignoreValue))
-		{
-			$row = $row->where("{$ignoreField} !=", $ignoreValue);
-		}
+        if (
+            $ignoreField !== null && $ignoreField !== ''
+            && $ignoreValue !== null && $ignoreValue !== ''
+            && ! preg_match('/^\{(\w+)\}$/', $ignoreValue)
+        ) {
+            $row = $row->where("{$ignoreField} !=", $ignoreValue);
+        }
 
-		return (bool) ($row->get()
-						->getRow() === null);
-	}
+        return $row->get()->getRow() === null;
+    }
 
-	//--------------------------------------------------------------------
+    /**
+     * Less than
+     *
+     * @param string|null $str
+     */
+    public function less_than($str, string $max): bool
+    {
+        if (! is_string($str) && $str !== null) {
+            $str = (string) $str;
+        }
 
-	/**
-	 * Less than
-	 *
-	 * @param string $str
-	 * @param string $max
-	 *
-	 * @return boolean
-	 */
-	public function less_than(string $str = null, string $max): bool
-	{
-		return is_numeric($str) && $str < $max;
-	}
+        return is_numeric($str) && $str < $max;
+    }
 
-	//--------------------------------------------------------------------
+    /**
+     * Equal to or Less than
+     *
+     * @param string|null $str
+     */
+    public function less_than_equal_to($str, string $max): bool
+    {
+        if (! is_string($str) && $str !== null) {
+            $str = (string) $str;
+        }
 
-	/**
-	 * Equal to or Less than
-	 *
-	 * @param string $str
-	 * @param string $max
-	 *
-	 * @return boolean
-	 */
-	public function less_than_equal_to(string $str = null, string $max): bool
-	{
-		return is_numeric($str) && $str <= $max;
-	}
+        return is_numeric($str) && $str <= $max;
+    }
 
-	//--------------------------------------------------------------------
+    /**
+     * Matches the value of another field in $data.
+     *
+     * @param string|null $str
+     * @param array       $data Other field/value pairs
+     */
+    public function matches($str, string $field, array $data): bool
+    {
+        if (str_contains($field, '.')) {
+            return $str === dot_array_search($field, $data);
+        }
 
-	/**
-	 * Matches the value of another field in $data.
-	 *
-	 * @param string $str
-	 * @param string $field
-	 * @param array  $data  Other field/value pairs
-	 *
-	 * @return boolean
-	 */
-	public function matches(string $str = null, string $field, array $data): bool
-	{
-		return array_key_exists($field, $data) && $str === $data[$field];
-	}
+        return isset($data[$field]) && $str === $data[$field];
+    }
 
-	//--------------------------------------------------------------------
+    /**
+     * Returns true if $str is $val or fewer characters in length.
+     *
+     * @param string|null $str
+     */
+    public function max_length($str, string $val): bool
+    {
+        if (! is_string($str) && $str !== null) {
+            $str = (string) $str;
+        }
 
-	/**
-	 * Returns true if $str is $val or fewer characters in length.
-	 *
-	 * @param string $str
-	 * @param string $val
-	 *
-	 * @return boolean
-	 */
-	public function max_length(string $str = null, string $val): bool
-	{
-		return ($val >= mb_strlen($str));
-	}
+        return is_numeric($val) && $val >= mb_strlen($str ?? '');
+    }
 
-	//--------------------------------------------------------------------
+    /**
+     * Returns true if $str is at least $val length.
+     *
+     * @param string|null $str
+     */
+    public function min_length($str, string $val): bool
+    {
+        if (! is_string($str) && $str !== null) {
+            $str = (string) $str;
+        }
 
-	/**
-	 * Returns true if $str is at least $val length.
-	 *
-	 * @param string $str
-	 * @param string $val
-	 *
-	 * @return boolean
-	 */
-	public function min_length(string $str = null, string $val): bool
-	{
-		return ($val <= mb_strlen($str));
-	}
+        return is_numeric($val) && $val <= mb_strlen($str ?? '');
+    }
 
-	//--------------------------------------------------------------------
+    /**
+     * Does not equal the static value provided.
+     *
+     * @param string|null $str
+     */
+    public function not_equals($str, string $val): bool
+    {
+        if (! is_string($str) && $str !== null) {
+            $str = (string) $str;
+        }
 
-	/**
-	 * Does not equal the static value provided.
-	 *
-	 * @param string $str
-	 * @param string $val
-	 *
-	 * @return boolean
-	 */
-	public function not_equals(string $str = null, string $val): bool
-	{
-		return $str !== $val;
-	}
+        return $str !== $val;
+    }
 
-	//--------------------------------------------------------------------
+    /**
+     * Value should not be within an array of values.
+     *
+     * @param string|null $value
+     */
+    public function not_in_list($value, string $list): bool
+    {
+        if (! is_string($value) && $value !== null) {
+            $value = (string) $value;
+        }
 
-	/**
-	 * Required
-	 *
-	 * @param mixed $str Value
-	 *
-	 * @return boolean          True if valid, false if not
-	 */
-	public function required($str = null): bool
-	{
-		if (is_object($str))
-		{
-			return true;
-		}
+        return ! $this->in_list($value, $list);
+    }
 
-		return is_array($str) ? ! empty($str) : (trim($str) !== '');
-	}
+    /**
+     * @param array|bool|float|int|object|string|null $str
+     */
+    public function required($str = null): bool
+    {
+        if ($str === null) {
+            return false;
+        }
 
-	//--------------------------------------------------------------------
+        if (is_object($str)) {
+            return true;
+        }
 
-	/**
-	 * The field is required when any of the other required fields are present
-	 * in the data.
-	 *
-	 * Example (field is required when the password field is present):
-	 *
-	 *     required_with[password]
-	 *
-	 * @param $str
-	 * @param string $fields List of fields that we should check if present
-	 * @param array  $data   Complete list of fields from the form
-	 *
-	 * @return boolean
-	 */
-	public function required_with($str = null, string $fields, array $data): bool
-	{
-		$fields = explode(',', $fields);
+        if (is_array($str)) {
+            return $str !== [];
+        }
 
-		// If the field is present we can safely assume that
-		// the field is here, no matter whether the corresponding
-		// search field is present or not.
-		$present = $this->required($str ?? '');
+        return trim((string) $str) !== '';
+    }
 
-		if ($present)
-		{
-			return true;
-		}
+    /**
+     * The field is required when any of the other required fields are present
+     * in the data.
+     *
+     * Example (field is required when the password field is present):
+     *
+     *     required_with[password]
+     *
+     * @param string|null $str
+     * @param string|null $fields List of fields that we should check if present
+     * @param array       $data   Complete list of fields from the form
+     */
+    public function required_with($str = null, ?string $fields = null, array $data = []): bool
+    {
+        if ($fields === null || $data === []) {
+            throw new InvalidArgumentException('You must supply the parameters: fields, data.');
+        }
 
-		// Still here? Then we fail this test if
-		// any of the fields are present in $data
-		// as $fields is the lis
-		$requiredFields = [];
+        // If the field is present we can safely assume that
+        // the field is here, no matter whether the corresponding
+        // search field is present or not.
+        $present = $this->required($str ?? '');
 
-		foreach ($fields as $field)
-		{
-			if (array_key_exists($field, $data))
-			{
-				$requiredFields[] = $field;
-			}
-		}
+        if ($present) {
+            return true;
+        }
 
-		// Remove any keys with empty values since, that means they
-		// weren't truly there, as far as this is concerned.
-		$requiredFields = array_filter($requiredFields, function ($item) use ($data) {
-			return ! empty($data[$item]);
-		});
+        // Still here? Then we fail this test if
+        // any of the fields are present in $data
+        // as $fields is the list
+        $requiredFields = [];
 
-		return empty($requiredFields);
-	}
+        foreach (explode(',', $fields) as $field) {
+            if (
+                (array_key_exists($field, $data)
+                    && ! empty($data[$field]))  // @phpstan-ignore-line Use empty()
+                || (str_contains($field, '.')
+                    && ! empty(dot_array_search($field, $data)))  // @phpstan-ignore-line Use empty()
+            ) {
+                $requiredFields[] = $field;
+            }
+        }
 
-	//--------------------------------------------------------------------
+        return $requiredFields === [];
+    }
 
-	/**
-	 * The field is required when all of the other fields are present
-	 * in the data but not required.
-	 *
-	 * Example (field is required when the id or email field is missing):
-	 *
-	 *     required_without[id,email]
-	 *
-	 * @param $str
-	 * @param string $fields
-	 * @param array  $data
-	 *
-	 * @return boolean
-	 */
-	public function required_without($str = null, string $fields, array $data): bool
-	{
-		$fields = explode(',', $fields);
+    /**
+     * The field is required when all the other fields are present
+     * in the data but not required.
+     *
+     * Example (field is required when the id or email field is missing):
+     *
+     *     required_without[id,email]
+     *
+     * @param string|null $str
+     * @param string|null $otherFields The param fields of required_without[].
+     * @param string|null $field       This rule param fields aren't present, this field is required.
+     */
+    public function required_without(
+        $str = null,
+        ?string $otherFields = null,
+        array $data = [],
+        ?string $error = null,
+        ?string $field = null
+    ): bool {
+        if ($otherFields === null || $data === []) {
+            throw new InvalidArgumentException('You must supply the parameters: otherFields, data.');
+        }
 
-		// If the field is present we can safely assume that
-		// the field is here, no matter whether the corresponding
-		// search field is present or not.
-		$present = $this->required($str ?? '');
+        // If the field is present we can safely assume that
+        // the field is here, no matter whether the corresponding
+        // search field is present or not.
+        $present = $this->required($str ?? '');
 
-		if ($present)
-		{
-			return true;
-		}
+        if ($present) {
+            return true;
+        }
 
-		// Still here? Then we fail this test if
-		// any of the fields are not present in $data
-		foreach ($fields as $field)
-		{
-			if (! array_key_exists($field, $data))
-			{
-				return false;
-			}
-		}
+        // Still here? Then we fail this test if
+        // any of the fields are not present in $data
+        foreach (explode(',', $otherFields) as $otherField) {
+            if (
+                (! str_contains($otherField, '.'))
+                && (! array_key_exists($otherField, $data)
+                    || empty($data[$otherField])) // @phpstan-ignore-line Use empty()
+            ) {
+                return false;
+            }
 
-		return true;
-	}
+            if (str_contains($otherField, '.')) {
+                if ($field === null) {
+                    throw new InvalidArgumentException('You must supply the parameters: field.');
+                }
 
-	//--------------------------------------------------------------------
+                $fieldData       = dot_array_search($otherField, $data);
+                $fieldSplitArray = explode('.', $field);
+                $fieldKey        = $fieldSplitArray[1];
+
+                if (is_array($fieldData)) {
+                    return ! empty(dot_array_search($otherField, $data)[$fieldKey]);  // @phpstan-ignore-line Use empty()
+                }
+                $nowField      = str_replace('*', $fieldKey, $otherField);
+                $nowFieldVaule = dot_array_search($nowField, $data);
+
+                return null !== $nowFieldVaule;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * The field exists in $data.
+     *
+     * @param array|bool|float|int|object|string|null $value The field value.
+     * @param string|null                             $param The rule's parameter.
+     * @param array                                   $data  The data to be validated.
+     * @param string|null                             $field The field name.
+     */
+    public function field_exists(
+        $value = null,
+        ?string $param = null,
+        array $data = [],
+        ?string $error = null,
+        ?string $field = null
+    ): bool {
+        if (str_contains($field, '.')) {
+            return ArrayHelper::dotKeyExists($field, $data);
+        }
+
+        return array_key_exists($field, $data);
+    }
 }
