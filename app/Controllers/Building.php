@@ -32,7 +32,7 @@ class Building extends BaseController
         }
         $buildingRules = $data->buildingRules;
         $status = $data->status;
-
+        $companyID = $this->session->get('company_id');
 
         $buildingModel = new BuildingModel();
 
@@ -51,6 +51,7 @@ class Building extends BaseController
             'photo' => $photo,
             'building_rules' => $buildingRules,
             'status' => $status,
+            'company_id' => $companyID
 
         ];
 
@@ -82,14 +83,15 @@ class Building extends BaseController
         $data = json_decode($data);
         $floorNo = $data->floorNo;
         $buildingId = $data->buildingId;
-        // $session->company_id;
+        $companyID = $this->session->get('company_id');
+
 
         $floorModel = new FloorModel();
 
         $data = [
             'floor_no' => $floorNo,
             'building_id' => $buildingId,
-            // 'company_id' => $companyID
+            'company_id' => $companyID
         ];
 
         $saveData = $floorModel->save($data);

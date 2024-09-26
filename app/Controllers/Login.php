@@ -47,8 +47,7 @@ class Login extends BaseController
                         $userInfo
                     ]
                 ];
-                // $this->session->set();
-
+            $this->session->set($userInfo);
             return $this->response->setJSON($response);
         } else if ((isset($userInfo)) == false) {
             http_response_code(401);
