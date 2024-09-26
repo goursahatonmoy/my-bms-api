@@ -16,14 +16,11 @@ class Login extends BaseController
         // echo $id = $this->input->post('productDetails');
         // $datad = json_encode($data);
         $data = json_decode($data);
-        $userName = $data->user_name;
+        $email = $data->email;
         $userPass = $data->user_pass;
-
-        // $user_name= $this->request->getPost($username);
-        // $user_pass= $this->request->getPost($userpass);
         $loginModel = new LoginModel();
         // $data = $loginModel->findAll();
-        $userInfo = $loginModel->where('user_name', $userName)->where('user_pass', md5($userPass))->first();
+        $userInfo = $loginModel->where('email', $email)->where('user_pass', md5($userPass))->first();
 
         // print_r($userInfo);
         if (isset($userInfo)) {

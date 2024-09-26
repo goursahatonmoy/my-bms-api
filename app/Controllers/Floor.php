@@ -17,33 +17,33 @@ class Floor extends BaseController
 
         $floorModel = new FloorModel();
 
-        $data=[
-            'floor_no'=>$floorNo
+        $data = [
+            'floor_no' => $floorNo
         ];
-        
-         $saveData = $floorModel->save($data);
-         if($saveData){
+
+        $saveData = $floorModel->save($data);
+        if ($saveData) {
             $response =
                 [
                     'message' => 'Floor Created Succesful',
                     'floor_no' => $floorNo,
-                    'status' =>201
+                    'status' => 201
                 ];
 
-         }else{
+        } else {
             $response =
                 [
                     'message' => 'Faild!!',
                     'floor_no' => $floorNo,
-                    'status' =>202
+                    'status' => 500
                 ];
-         }
-        
-        return $this->response->setJSON($response);
         }
 
-
+        return $this->response->setJSON($response);
     }
+
+
+}
 
 
 
