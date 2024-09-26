@@ -5,10 +5,10 @@ use CodeIgniter\Model;
 class FloorModel extends Model
 {
     protected $table = 'iat_floor';
-    protected $primarykey = 'floor_id';
+    protected $primarykey = 'id';
 
     public $user_name = 'floor_no';
-    protected $allowedFields = ['floor_id', 'floor_no', 'created_at', 'updated_at'];
+    protected $allowedFields = ['id','building_id','company_id', 'floor_no', 'created_at', 'updated_at'];
 
 
 

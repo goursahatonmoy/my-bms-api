@@ -4,6 +4,7 @@ use CodeIgniter\Controller;
 use \Firebase\JWT\JWT;
 use App\Models\BuildingModel;
 use CodeIgniter\API\ResponseTrait;
+use App\Models\FloorModel;
 header('Access-Control-Allow-Origin: *');
 
 class Building extends BaseController
@@ -60,6 +61,44 @@ class Building extends BaseController
                     'message' => 'Building Created Succesful',
                     'status' => 201,
                     'data' => [
+                        $data
+                    ]
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+    }
+
+    public function createFloor()
+    {
+        $data = file_get_contents('php://input');
+        $data = json_decode($data);
+        $floorNo = $data->floorNo;
+        $buildingId = $data->buildingId;
+        // $session->company_id;
+
+        $floorModel = new FloorModel();
+
+        $data = [
+            'floor_no' => $floorNo,
+            'building_id' => $buildingId,
+            // 'company_id' => $companyID
+        ];
+
+        $saveData = $floorModel->save($data);
+        if ($saveData) {
+            $response =
+                [
+                    'message' => 'Floor Created Succesful',
+                    'status' => 201,
+                    'data' =>[
                         $data
                     ]
                 ];

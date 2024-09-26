@@ -29,5 +29,9 @@ $routes->post('/floor-create', "Floor::createFloor", ['filter' => 'authFilter'])
 
 //BUILDING
 $routes->post('/add-new-building', "Building::createBuilding", ['filter' => 'authFilter']);
+## Floor Information - Add new floor
+$routes->post('/floor-information/add-floor', "Building::createFloor", ['filter' => 'authFilter']);
+
+
 
 
