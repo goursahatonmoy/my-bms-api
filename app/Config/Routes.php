@@ -8,9 +8,11 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'Home::index');
 
 $routes->get('/welcome', 'Home::index');
+//NUMBER VERIFICATION
+$routes->post('/number-verification', "Registration::numberVerification");
 //REGISTRATION
 $routes->post('/registration', "Registration::newRegistration");
-// LOGIN
+//LOGIN
 $routes->post('login', 'Login::index');
 //LOG OUT
 $routes->get("/logout/(:num)", "Logout::index/$1", ['filter' => 'authFilter']);
