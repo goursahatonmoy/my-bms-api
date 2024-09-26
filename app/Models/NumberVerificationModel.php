@@ -22,7 +22,8 @@ class NumberVerificationModel extends Model
     }
 
 
-    public function send_otp($otp,$number){
+    public function send_otp($otp, $number)
+    {
         $msisdn = $number;
         $msg = "'your OTP is' . ' ' . $otp";//OTP
 
@@ -43,7 +44,7 @@ class NumberVerificationModel extends Model
         curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data));
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         $smsresult = curl_exec($ch);
-       
+
         $explode_result_array = explode(",", $smsresult);
         $explode_result_string = $explode_result_array[0];
         $result_array = explode(":", $explode_result_string);
