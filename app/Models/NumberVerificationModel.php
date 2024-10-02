@@ -4,7 +4,7 @@ use CodeIgniter\Model;
 
 class NumberVerificationModel extends Model
 {
-    protected $table = 'iat_number_verification';
+    protected $table = 'iatl_number_verification';
     protected $primarykey = 'number_id';
     protected $allowedFields = ['msisdn', 'otp', 'captchaToken'];
 

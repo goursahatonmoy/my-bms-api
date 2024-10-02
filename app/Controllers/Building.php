@@ -3,13 +3,22 @@ namespace App\Controllers;
 use CodeIgniter\Controller;
 use \Firebase\JWT\JWT;
 use App\Models\BuildingModel;
-use CodeIgniter\API\ResponseTrait;
+use App\Models\UnitModel;
 use App\Models\FloorModel;
-header('Access-Control-Allow-Origin: *');
+use CodeIgniter\API\ResponseTrait;
+
 
 class Building extends BaseController
 {
+    public function __construct()
+    {
+        header("Access-Control-Allow-Origin: *");
+        header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+        header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding");
+        header('Content-type: application/json');
+    }
     use ResponseTrait;
+    //Create Building
     public function createBuilding()
     {
         $data = file_get_contents('php://input');
@@ -25,9 +34,9 @@ class Building extends BaseController
         $companyName = $data->companyName;
         $companyPhoneNo = $data->companyPhoneNo;
         $companyAddress = $data->companyAddress;
-        if($data->photo == null){
+        if ($data->photo == null) {
             $photo = '';
-        }else{
+        } else {
             $photo = $data->photo;
         }
         $buildingRules = $data->buildingRules;
@@ -76,7 +85,7 @@ class Building extends BaseController
 
         return $this->response->setJSON($response);
     }
-
+    //Create Floor
     public function createFloor()
     {
         $data = file_get_contents('php://input');
@@ -100,7 +109,7 @@ class Building extends BaseController
                 [
                     'message' => 'Floor Created Succesful',
                     'status' => 201,
-                    'data' =>[
+                    'data' => [
                         $data
                     ]
                 ];
@@ -114,6 +123,63 @@ class Building extends BaseController
         }
 
         return $this->response->setJSON($response);
+    }
+
+    //Get All Floors
+    public function getAllFloors()
+    {
+        $companyID = $this->session->get('company_id');
+        $buildingModel = new FloorModel();
+        $data = $buildingModel->allFloors($companyID);
+        return $this->response->setJSON($data);
+    }
+
+    //Create Units
+    public function createUnits()
+    {
+        $data = file_get_contents('php://input');
+        $data_d = json_decode($data);
+        $companyID = $this->session->get('company_id');
+
+
+        $unitModel = new UnitModel();
+
+        $data = [
+            'floor_id' => $data_d->floorNo,
+            'building_id' => $data_d->buildingId,
+            'unit_name' => $data_d->unitNo,
+            'company_id' => $companyID
+        ];
+
+        $saveData = $unitModel->save($data);
+        if ($saveData) {
+            $response =
+                [
+                    'message' => 'Unit Created Succesful',
+                    'status' => 201,
+                    'data' => [
+                        $data
+                    ]
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+    }
+
+    //Get All Units
+    public function getAllunits()
+    {
+        $companyID = $this->session->get('company_id');
+        $buildingModel = new UnitModel();
+        $data = $buildingModel->allUnits($companyID);
+        return $this->response->setJSON($data);
     }
 
 

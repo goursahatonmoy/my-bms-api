@@ -4,11 +4,16 @@ use App\Models\LoginModel;
 use CodeIgniter\Controller;
 use \Firebase\JWT\JWT;
 use CodeIgniter\API\ResponseTrait;
-header('Access-Control-Allow-Origin: *');
 
 class Login extends BaseController
 {
     use ResponseTrait;
+    public function __construct() {
+        header("Access-Control-Allow-Origin: *");
+        header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+        header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding");
+        header('Content-type: application/json');
+    }
     public function index()
     {
 
