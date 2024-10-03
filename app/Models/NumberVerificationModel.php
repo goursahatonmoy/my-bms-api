@@ -22,18 +22,24 @@ class NumberVerificationModel extends Model
     }
 
 
-    public function send_otp($otp, $number)
+    public function send_otp($otp, $number, $appOption)
     {
-        $msisdn = $number;
-        $msg = "'your OTP is' . ' ' . $otp";//OTP
 
-        $url = 'api_url' . '/smsapiv3';
+
+        $msisdn = $number;
+        $comapanyName = $appOption[3]['app_value'];
+        $msg = "$comapanyName" . ' ' . 'Your OTP is' . ' ' . $otp;//OTP
+        $apikey = $appOption[1]['app_value'];
+        $sender = $appOption[2]['app_value'];
+        $apiUrl = $appOption[0]['app_value'];
+
+        $url = "$apiUrl" . '/smsapiv3';
         //Passing Arrays in api
         $data = array(
             'msisdn' => $msisdn,
             'smstext' => $msg,
-            // 'apikey' => $apikey,
-            // 'sender' => $sender
+            'apikey' => $apikey,
+            'sender' => $sender
         );
 
         $ch = curl_init();

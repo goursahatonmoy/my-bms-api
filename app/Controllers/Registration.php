@@ -4,6 +4,7 @@ use CodeIgniter\Controller;
 use \Firebase\JWT\JWT;
 use App\Models\LoginModel;
 use App\Models\NumberVerificationModel;
+use App\Models\AppOptionModel;
 use CodeIgniter\API\ResponseTrait;
 header('Access-Control-Allow-Origin: *');
 
@@ -13,14 +14,16 @@ class Registration extends BaseController
     // ******Number verification Api*******
     public function numberVerification()
     {
-        $data = file_get_contents('php://input');
-        $data = json_decode($data);
+        // $data = file_get_contents('php://input');
+        $data = $this->request->getJson();
         $number = $data->number;
         $captchaToken = $data->captchaToken;
         $get_current_datetime = date("Y-m-d h:i:s");
+        $companyID = $this->session->get('company_id');
 
         $numberModel = new NumberVerificationModel();
         $loginModel = new LoginModel();
+        $optionModel = new AppOptionModel();
 
         $numberInfo = $numberModel->where('msisdn', $number)->first();
         $userInfoByNumb = $loginModel->where('registration_number', $number)->first();
@@ -29,7 +32,7 @@ class Registration extends BaseController
         // die();
 
         if (isset($numberInfo)) {
-            if (isset($userInfoByNumb)) {
+            if (isset($userInfoByNumb) && isset($sendOTP)) {
                 $response =
                     [
                         'error' => true,
@@ -38,7 +41,9 @@ class Registration extends BaseController
                     ];
             } else {
                 $otp = $numberModel->generate_otp();
-                // $sendOTP = $numberModel->send_otp($otp,$number);
+                $appOption = $optionModel->orWhere('app_key', 'sms_api_url')->orWhere('app_key', 'sms_api_key')->orWhere('app_key', 'sms_api_sender')->orWhere('app_key', 'sms_company_name')->where('company_id', $companyID)->findAll();
+
+                $sendOTP = $numberModel->send_otp($otp, $number, $appOption);
                 $data = [
                     'captchaToken' => $captchaToken,
                     'otp' => $otp,
@@ -60,14 +65,14 @@ class Registration extends BaseController
         } else {
 
             $otp = $numberModel->generate_otp();
-            // $sendOTP = $numberModel->send_otp($otp,$number);
+            $sendOTP = $numberModel->send_otp($otp, $number);
             $data = [
                 'msisdn' => $number,
                 'captchaToken' => $captchaToken,
                 'otp' => $otp
             ];
             $saveData = $numberModel->save($data);
-            if ($saveData == 1) {
+            if ($saveData == 1 && isset($sendOTP)) {
                 $response =
                     [
                         'message' => 'OTP Send Sucessfully!!',
