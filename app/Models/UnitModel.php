@@ -8,7 +8,7 @@ class UnitModel extends Model
     protected $primarykey = 'id';
 
     public $user_name = 'unit_name';
-    protected $allowedFields = ['id', 'building_id', 'company_id', 'floor_id', 'unit_name', 'created_at', 'updated_at'];
+    protected $allowedFields = ['id', 'building_id', 'company_id', 'floor_id', 'unit_name','owner_id', 'created_at', 'updated_at'];
 
 
     public function allUnits($companyID)

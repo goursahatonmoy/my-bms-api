@@ -1,0 +1,14 @@
+<?php
+namespace App\Models;
+use CodeIgniter\Model;
+
+class OwnerModel extends Model
+{
+    protected $table = 'iatl_owner';
+    protected $primarykey = 'id';
+
+    protected $allowedFields = ['id', 'owner_name', 'email', 'password', 'contact_no', 'present_address', 'permanent_address', 'photo', 'photo', 'company_id', 'created_at', 'updated_at'];
+
+
+
+}
