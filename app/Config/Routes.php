@@ -2,9 +2,26 @@
 
 use CodeIgniter\Router\RouteCollection;
 
+
+$routes->group('', ['filter' => 'cors'], static function (RouteCollection $routes): void {
+    $routes->resource('login');
+
+    $routes->options('product', static function () {
+        // Implement processing for normal non-preflight OPTIONS requests,
+        // if necessary.
+        $response = response();
+        $response->setStatusCode(204);
+        $response->setHeader('Allow:', 'OPTIONS, GET, POST, PUT, PATCH, DELETE');
+
+        return $response;
+    });
+
+
 /**
  * @var RouteCollection $routes
  */
+
+ 
 $routes->get('/', 'Home::index');
 
 $routes->get('/welcome', 'Home::index');
@@ -47,6 +64,7 @@ $routes->post('tenant-information/add-tenant', "Tenant::addTenant", ['filter' =>
 // employee-information/add-employee
 $routes->post('employee-information/add-employee', "BuildingEmployee::addEmployee", ['filter' => 'authFilter']);
 
+});
 
 
 
