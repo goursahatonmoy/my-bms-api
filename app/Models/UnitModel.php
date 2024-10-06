@@ -11,10 +11,11 @@ class UnitModel extends Model
     protected $allowedFields = ['id', 'building_id', 'company_id', 'floor_id', 'unit_name','owner_id', 'created_at', 'updated_at'];
 
 
-    public function allUnits($companyID)
+    public function allUnits($companyID,$buildingId)
     {
         $this->join('iatl_floor', 'iatl_floor.id = iatl_units.floor_id', 'LEFT');
         $this->where('iatl_units.company_id', $companyID);
+        $this->where('iatl_units.building_id', $buildingId);
         $this->select('iatl_units.building_id as buildingId');
         $this->select('iatl_units.id as unitId');
         $this->select('iatl_units.unit_name as unitNo');

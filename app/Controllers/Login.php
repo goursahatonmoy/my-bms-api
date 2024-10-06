@@ -1,5 +1,6 @@
 <?php
 namespace App\Controllers;
+use App\Models\BuildingModel;
 use App\Models\LoginModel;
 use CodeIgniter\Controller;
 use \Firebase\JWT\JWT;
@@ -8,7 +9,8 @@ use CodeIgniter\API\ResponseTrait;
 class Login extends BaseController
 {
     use ResponseTrait;
-    public function __construct() {
+    public function __construct()
+    {
         header("Access-Control-Allow-Origin: *");
         header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
         header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding");
@@ -24,11 +26,14 @@ class Login extends BaseController
         $email = $data->email;
         $userPass = $data->user_pass;
         $loginModel = new LoginModel();
+        $buildingModel = new BuildingModel();
         // $data = $loginModel->findAll();
         $userInfo = $loginModel->where('email', $email)->where('user_pass', md5($userPass))->first();
 
-        // print_r($userInfo);
         if (isset($userInfo)) {
+            $buildingInfo = $buildingModel->getBuildingByCompany($userInfo['company_id']);
+            $allBuildingInfo = $buildingModel->where('company_id', $userInfo['company_id'])->findAll();
+
 
             $key = getenv('JWT_SECRET');
             $iat = time(); // current timestamp value
@@ -43,17 +48,41 @@ class Login extends BaseController
             );
 
             $token = JWT::encode($payload, $key, 'HS256');
+            if (isset($buildingInfo)) {
 
-            $response =
-                [
-                    'message' => 'Login Succesful',
-                    'token' => $token,
-                    'data' => [
-                        $userInfo
-                    ]
-                ];
-            $this->session->set($userInfo);
+                $response =
+                    [
+                        'message' => 'Login Succesful',
+                        'status' => '200',
+                        'token' => $token,
+                        'userInfo' => [
+                            $userInfo
+                        ],
+                        'buildingInfo' => [
+                            $buildingInfo
+                        ],
+                        'allBuildingInfo' => [
+                            $allBuildingInfo
+                        ]
+                    ];
+                $this->session->set($userInfo);
+                $this->session->set($buildingInfo);
+
+            } else {
+                $response =
+                    [
+                        'message' => 'Login Succesful!! Please create a Building',
+                        'status' => '201',
+                        'token' => $token,
+                        'userInfo' => [
+                            $userInfo
+                        ]
+                    ];
+                $this->session->set($userInfo);
+
+            }
             return $this->response->setJSON($response);
+
         } else if ((isset($userInfo)) == false) {
             http_response_code(401);
             $resData = [

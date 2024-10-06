@@ -20,6 +20,8 @@ class Tenant extends BaseController
     {
         $data = $this->request->getJSON();
         $companyID = $this->session->get('company_id');
+        $buildingId = $this->session->get('buildingId');
+
         $tenantModel = new TenantModel();
         if ($data->photo == null) {
             $image = '';
@@ -37,7 +39,7 @@ class Tenant extends BaseController
             'contact_no' => $data->contactNo,
             'address' => $data->address,
             'nid_no' => $data->nidNo,
-            'building_id' => $data->buildingId,
+            'building_id' => $buildingId,
             'floor_id' => $data->floorId,
             'unit_id' => $data->unitId,
             'advance_rent' => $data->advanceRent,

@@ -19,31 +19,33 @@ $routes->post('/registration', "Registration::newRegistration");
 $routes->post('login', 'Login::index');
 
 //LOG OUT
-$routes->get("/logout/(:num)", "Logout::index/$1", ['filter' => 'authFilter']);
+$routes->get("logout/(:num)", "Logout::index/$1", ['filter' => 'authFilter']);
 
 //USERS
 $routes->get("users/(:num)", "Users::index/$1", ['filter' => 'authFilter']);
 
 //FLOOR
-$routes->post('/floor-create', "Floor::createFloor", ['filter' => 'authFilter']);
+$routes->post('floor-create', "Floor::createFloor", ['filter' => 'authFilter']);
 
 //BUILDING
-$routes->post('/add-new-building', "Building::createBuilding", ['filter' => 'authFilter']);
+$routes->post('add-new-building', "Building::createBuilding", ['filter' => 'authFilter']);
 
 //Floor Information
-$routes->post('/floor-information/add-floor', "Building::createFloor", ['filter' => 'authFilter']);//new floor
-$routes->get('/floor-information/floor-list', "Building::getAllFloors", ['filter' => 'authFilter']);//get all floor
+$routes->post('floor-information/add-floor', "Building::createFloor", ['filter' => 'authFilter']);//new floor
+$routes->get('floor-information/floor-list', "Building::getAllFloors", ['filter' => 'authFilter']);//get all floor
 
 //Units Information
-$routes->post('/unit-information/add-unit', "Building::createUnits", ['filter' => 'authFilter']);//new units
-$routes->get('/unit-information/get-all-units', "Building::getAllUnits", ['filter' => 'authFilter']);//get all units
+$routes->post('unit-information/add-unit', "Building::createUnits", ['filter' => 'authFilter']);//new units
+$routes->get('unit-information/get-all-units', "Building::getAllUnits", ['filter' => 'authFilter']);//get all units
 
 //owner-information/add-owner
-$routes->post('/owner-information/add-owner', "Owner::addOwner", ['filter' => 'authFilter']);
+$routes->post('owner-information/add-owner', "Owner::addOwner", ['filter' => 'authFilter']);
 
 //tenant-information/add-tenant
-$routes->post('/tenant-information/add-tenant', "Tenant::addTenant", ['filter' => 'authFilter']);
+$routes->post('tenant-information/add-tenant', "Tenant::addTenant", ['filter' => 'authFilter']);
 
+// employee-information/add-employee
+$routes->post('employee-information/add-employee', "BuildingEmployee::addEmployee", ['filter' => 'authFilter']);
 
 
 

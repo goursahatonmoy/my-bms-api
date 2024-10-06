@@ -43,6 +43,10 @@ class Building extends BaseController
         $companyID = $this->session->get('company_id');
 
         $buildingModel = new BuildingModel();
+        $buildingInfo = $buildingModel->where('company_id',$companyID)->first();
+
+        // var_dump($buildingInfo > 0);
+        // die();
 
         $data = [
             'name' => $name,
@@ -64,17 +68,28 @@ class Building extends BaseController
         ];
 
         $saveData = $buildingModel->save($data);
-        if ($saveData) {
+        if ($saveData && $buildingInfo > 0) {
             $response =
                 [
                     'message' => 'Building Created Succesful',
+                    'status' => 200,
+                    'data' => [
+                        $data
+                    ]
+                ];
+
+        }else if($saveData && $buildingInfo == 0) {
+
+            $response =
+                [
+                    'message' => 'Building Created Succesful && logout Sucessfully!!',
                     'status' => 201,
                     'data' => [
                         $data
                     ]
                 ];
 
-        } else {
+        }else {
             $response =
                 [
                     'message' => 'Faild!!',
@@ -89,8 +104,8 @@ class Building extends BaseController
     {
         $data = $this->request->getJSON();
         $floorNo = $data->floorNo;
-        $buildingId = $data->buildingId;
         $companyID = $this->session->get('company_id');
+        $buildingId = $this->session->get('buildingId');
 
 
         $floorModel = new FloorModel();
@@ -127,8 +142,10 @@ class Building extends BaseController
     public function getAllFloors()
     {
         $companyID = $this->session->get('company_id');
+        $buildingId = $this->session->get('buildingId');
+
         $buildingModel = new FloorModel();
-        $data = $buildingModel->allFloors($companyID);
+        $data = $buildingModel->allFloors($companyID,$buildingId);
         return $this->response->setJSON($data);
     }
 
@@ -137,13 +154,14 @@ class Building extends BaseController
     {
         $data_d = $this->request->getJSON();
         $companyID = $this->session->get('company_id');
+        $buildingId = $this->session->get('buildingId');
 
 
         $unitModel = new UnitModel();
 
         $data = [
             'floor_id' => $data_d->floorNo,
-            'building_id' => $data_d->buildingId,
+            'building_id' => $buildingId,
             'unit_name' => $data_d->unitNo,
             'company_id' => $companyID
         ];
@@ -174,8 +192,10 @@ class Building extends BaseController
     public function getAllunits()
     {
         $companyID = $this->session->get('company_id');
+        $buildingId = $this->session->get('buildingId');
+
         $buildingModel = new UnitModel();
-        $data = $buildingModel->allUnits($companyID);
+        $data = $buildingModel->allUnits($companyID,$buildingId);
         return $this->response->setJSON($data);
     }
 
