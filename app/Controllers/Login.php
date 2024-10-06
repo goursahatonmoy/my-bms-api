@@ -58,9 +58,9 @@ class Login extends BaseController
                         'userInfo' => [
                             $userInfo
                         ],
-                        'buildingInfo' => [
-                            $buildingInfo
-                        ],
+                        // 'buildingInfo' => [
+                        //     $buildingInfo
+                        // ],
                         'allBuildingInfo' => [
                             $allBuildingInfo
                         ]
