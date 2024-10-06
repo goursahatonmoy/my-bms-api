@@ -44,8 +44,11 @@ class Building extends BaseController
 
         $buildingModel = new BuildingModel();
         $buildingInfo = $buildingModel->where('company_id',$companyID)->first();
+        // $return = base_url("/logout/$companyID");
+        // $this->response->redirect(site_url('/logout/4'));
 
-        // var_dump($buildingInfo > 0);
+        // return redirect(base_url("/logout/4"));
+        // var_dump();
         // die();
 
         $data = [
@@ -88,6 +91,7 @@ class Building extends BaseController
                         $data
                     ]
                 ];
+            $this->response->redirect(site_url('/logout/4'));
 
         }else {
             $response =
