@@ -14,7 +14,7 @@ class Registration extends BaseController
         header("Access-Control-Allow-Origin: *");
         header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
         header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding");
-        header('Content-type: application/json;charset=UTF-8');
+        header('Content-type: application/json');
     }
     use ResponseTrait;
     // ******Number verification Api*******
