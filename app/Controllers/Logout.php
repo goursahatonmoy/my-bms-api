@@ -24,6 +24,7 @@ class Logout extends BaseController
             'user_id' => $userId,
             'status' => http_response_code(200)
         ];
+        $this->session->destroy();
         return $this->response->setJSON($resData);
 
     }
