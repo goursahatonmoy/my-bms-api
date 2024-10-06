@@ -41,6 +41,11 @@ $routes->get('/unit-information/get-all-units', "Building::getAllUnits", ['filte
 //owner-information/add-owner
 $routes->post('/owner-information/add-owner', "Owner::addOwner", ['filter' => 'authFilter']);
 
+//tenant-information/add-tenant
+$routes->post('/tenant-information/add-tenant', "Tenant::addTenant", ['filter' => 'authFilter']);
+
+
+
 
 
 

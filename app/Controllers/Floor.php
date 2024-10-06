@@ -4,10 +4,16 @@ use CodeIgniter\Controller;
 use \Firebase\JWT\JWT;
 use App\Models\FloorModel;
 use CodeIgniter\API\ResponseTrait;
-header('Access-Control-Allow-Origin: *');
 
 class Floor extends BaseController
 {
+    public function __construct()
+    {
+        header("Access-Control-Allow-Origin: *");
+        header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+        header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding");
+        header('Content-type: application/json');
+    }
     use ResponseTrait;
     public function createFloor()
     {

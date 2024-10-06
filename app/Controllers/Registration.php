@@ -6,10 +6,16 @@ use App\Models\LoginModel;
 use App\Models\NumberVerificationModel;
 use App\Models\AppOptionModel;
 use CodeIgniter\API\ResponseTrait;
-header('Access-Control-Allow-Origin: *');
 
 class Registration extends BaseController
 {
+    public function __construct()
+    {
+        header("Access-Control-Allow-Origin: *");
+        header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+        header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding");
+        header('Content-type: application/json');
+    }
     use ResponseTrait;
     // ******Number verification Api*******
     public function numberVerification()
@@ -101,8 +107,7 @@ class Registration extends BaseController
     // ******Registration Api********
     public function newRegistration()
     {
-        $data = file_get_contents('php://input');
-        $data = json_decode($data);
+        $data = $this->request->getJson();
         $firstName = $data->firstName;
         $lastName = $data->lastName;
         $email = $data->email;

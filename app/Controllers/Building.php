@@ -21,8 +21,7 @@ class Building extends BaseController
     //Create Building
     public function createBuilding()
     {
-        $data = file_get_contents('php://input');
-        $data = json_decode($data);
+        $data = $this->request->getJSON();
         $name = $data->name;
         $email = $data->email;
         $contactNo = $data->contactNo;
@@ -88,8 +87,7 @@ class Building extends BaseController
     //Create Floor
     public function createFloor()
     {
-        $data = file_get_contents('php://input');
-        $data = json_decode($data);
+        $data = $this->request->getJSON();
         $floorNo = $data->floorNo;
         $buildingId = $data->buildingId;
         $companyID = $this->session->get('company_id');
@@ -137,8 +135,7 @@ class Building extends BaseController
     //Create Units
     public function createUnits()
     {
-        $data = file_get_contents('php://input');
-        $data_d = json_decode($data);
+        $data_d = $this->request->getJSON();
         $companyID = $this->session->get('company_id');
 
 
