@@ -13,7 +13,7 @@ class Owner extends BaseController
         header("Access-Control-Allow-Origin: *");
         header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
         header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding");
-        header('Content-type: application/json');
+        header('Content-type: application/json;charset=UTF-8');
     }
     use ResponseTrait;
     public function addOwner()
