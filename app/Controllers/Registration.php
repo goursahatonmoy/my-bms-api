@@ -34,8 +34,7 @@ class Registration extends BaseController
         $numberInfo = $numberModel->where('msisdn', $number)->first();
         $userInfoByNumb = $loginModel->where('registration_number', $number)->first();
 
-        // echo $numberInfo['number_id'];
-        // die();
+
 
         if (isset($numberInfo)) {
             if (isset($userInfoByNumb) && isset($sendOTP)) {
@@ -47,8 +46,7 @@ class Registration extends BaseController
                     ];
             } else {
                 $otp = $numberModel->generate_otp();
-                $appOption = $optionModel->orWhere('app_key', 'sms_api_url')->orWhere('app_key', 'sms_api_key')->orWhere('app_key', 'sms_api_sender')->orWhere('app_key', 'sms_company_name')->where('company_id', $companyID)->findAll();
-
+                $appOption = $optionModel->orWhere('app_key', 'sms_api_url')->orWhere('app_key', 'sms_api_key')->orWhere('app_key', 'sms_api_sender')->orWhere('app_key', 'sms_company_name')->findAll();
                 $sendOTP = $numberModel->send_otp($otp, $number, $appOption);
                 $data = [
                     'captchaToken' => $captchaToken,
@@ -71,7 +69,8 @@ class Registration extends BaseController
         } else {
 
             $otp = $numberModel->generate_otp();
-            $sendOTP = $numberModel->send_otp($otp, $number);
+            $appOption = $optionModel->orWhere('app_key', 'sms_api_url')->orWhere('app_key', 'sms_api_key')->orWhere('app_key', 'sms_api_sender')->orWhere('app_key', 'sms_company_name')->findAll();
+            $sendOTP = $numberModel->send_otp($otp, $number, $appOption);
             $data = [
                 'msisdn' => $number,
                 'captchaToken' => $captchaToken,

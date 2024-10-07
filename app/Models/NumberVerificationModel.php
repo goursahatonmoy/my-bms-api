@@ -5,7 +5,7 @@ use CodeIgniter\Model;
 class NumberVerificationModel extends Model
 {
     protected $table = 'iatl_number_verification';
-    protected $primarykey = 'number_id';
+    protected $primarykey = 'id';
     protected $allowedFields = ['msisdn', 'otp', 'captchaToken'];
 
     public function generate_otp()
@@ -24,8 +24,6 @@ class NumberVerificationModel extends Model
 
     public function send_otp($otp, $number, $appOption)
     {
-
-
         $msisdn = $number;
         $comapanyName = $appOption[3]['app_value'];
         $msg = "$comapanyName" . ' ' . 'Your OTP is' . ' ' . $otp;//OTP
