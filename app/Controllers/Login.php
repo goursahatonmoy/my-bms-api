@@ -16,6 +16,8 @@ class Login extends BaseController
         header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding");
         header('Content-type: application/json');
     }
+
+    //User login
     public function index()
     {
 
@@ -55,15 +57,15 @@ class Login extends BaseController
                         'message' => 'Login Succesful',
                         'status' => '200',
                         'token' => $token,
-                        'userInfo' => [
-                            $userInfo
-                        ],
+                        // 'userInfo' => [
+                        //     $userInfo
+                        // ],
                         // 'buildingInfo' => [
                         //     $buildingInfo
                         // ],
-                        'allBuildingInfo' => [
-                            $allBuildingInfo
-                        ]
+                        // 'allBuildingInfo' => [
+                        //     $allBuildingInfo
+                        // ]
                     ];
                 $this->session->set($userInfo);
                 $this->session->set($buildingInfo);
@@ -74,9 +76,9 @@ class Login extends BaseController
                         'message' => 'Login Succesful!! Please create a Building',
                         'status' => '201',
                         'token' => $token,
-                        'userInfo' => [
-                            $userInfo
-                        ]
+                        // 'userInfo' => [
+                        //     $userInfo
+                        // ]
                     ];
                 $this->session->set($userInfo);
 
@@ -97,6 +99,41 @@ class Login extends BaseController
 
         // return $data;
         // return $user_name;
+    }
+
+    //user login information using session
+    public function userInfo()
+    {
+        $loginModel = new LoginModel();
+        $userId = $this->session->get('user_id');
+        $userInfo = $loginModel->where('user_id', $userId)->first();
+        $resData = [
+            'error' => false,
+            'msg' => "Login user details!!",
+            'status' => http_response_code(200),
+            'data' => [
+                $userInfo
+            ]
+        ];
+        return $this->response->setJSON($resData);
+
+    }
+    //user building information using session
+    public function buildingInfo()
+    {
+        $buildingModel = new BuildingModel();
+        $companyID = $this->session->get('company_id');
+        $allBuildingInfo = $buildingModel->where('company_id', $companyID)->findAll();
+        $resData = [
+            'error' => false,
+            'msg' => "Login user building informaration!!",
+            'status' => http_response_code(200),
+            'data' => [
+                $allBuildingInfo
+            ]
+        ];
+        return $this->response->setJSON($resData);
+
     }
 
     //--------------------------------------------------------------------

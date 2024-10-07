@@ -17,6 +17,11 @@ class BuildingEmployee extends BaseController
     use ResponseTrait;
     public function addEmployee()
     {
+        $data = $this->request->getJSON();
+
+        $data = [
+            
+        ];
         
 
     }

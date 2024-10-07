@@ -17,6 +17,8 @@ $routes->post('/registration', "Registration::newRegistration");
 
 //LOGIN
 $routes->post('login', 'Login::index');
+$routes->get("login-user-info", "Login::userInfo", ['filter' => 'authFilter']);
+$routes->get("login-user/bulding-info", "Login::buildingInfo", ['filter' => 'authFilter']);
 
 //LOG OUT
 $routes->get("logout/(:num)", "Logout::index/$1", ['filter' => 'authFilter']);
