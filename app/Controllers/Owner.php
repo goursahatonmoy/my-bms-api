@@ -20,7 +20,7 @@ class Owner extends BaseController
     {
 
         $data = $this->request->getJSON();
-        $companyID = $this->session->get('company_id');
+        $companyID = $this->session->get('user_id');
         $get_current_datetime = date("Y-m-d h:i:s");
         $ownerModel = new OwnerModel();
         if ($data->photo == null) {

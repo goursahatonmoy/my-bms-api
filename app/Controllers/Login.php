@@ -33,8 +33,8 @@ class Login extends BaseController
         $userInfo = $loginModel->where('email', $email)->where('user_pass', md5($userPass))->first();
 
         if (isset($userInfo)) {
-            $buildingInfo = $buildingModel->getBuildingByCompany($userInfo['company_id']);
-            $allBuildingInfo = $buildingModel->where('company_id', $userInfo['company_id'])->findAll();
+            $buildingInfo = $buildingModel->getBuildingByCompany($userInfo['user_id']);
+            $allBuildingInfo = $buildingModel->where('company_id', $userInfo['user_id'])->findAll();
 
 
             $key = getenv('JWT_SECRET');
@@ -122,7 +122,7 @@ class Login extends BaseController
     public function buildingInfo()
     {
         $buildingModel = new BuildingModel();
-        $companyID = $this->session->get('company_id');
+        $companyID = $this->session->get('user_id');
         $allBuildingInfo = $buildingModel->where('company_id', $companyID)->findAll();
         $resData = [
             'error' => false,

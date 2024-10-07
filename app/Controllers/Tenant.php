@@ -19,7 +19,7 @@ class Tenant extends BaseController
     public function addTenant()
     {
         $data = $this->request->getJSON();
-        $companyID = $this->session->get('company_id');
+        $companyID = $this->session->get('user_id');
         $buildingId = $this->session->get('buildingId');
 
         $tenantModel = new TenantModel();

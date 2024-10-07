@@ -25,7 +25,7 @@ class Registration extends BaseController
         $number = $data->number;
         $captchaToken = $data->captchaToken;
         $get_current_datetime = date("Y-m-d h:i:s");
-        $companyID = $this->session->get('company_id');
+        $companyID = $this->session->get('user_id');
 
         $numberModel = new NumberVerificationModel();
         $loginModel = new LoginModel();
@@ -112,7 +112,7 @@ class Registration extends BaseController
         $email = $data->email;
         $password = $data->password;
         $confirmPassword = $data->confirmPassword;
-        $companyId = $data->companyId;
+        // $companyId = $data->companyId;
         $otp = $data->otp;
         $registrationNumber = $data->registrationNumber;
         $isAcceptTerms = $data->isAcceptTerms;
@@ -156,7 +156,7 @@ class Registration extends BaseController
                     'email' => $email,
                     'user_pass' => md5($password),
                     'confirm_password' => md5($confirmPassword),
-                    'company_id' => $companyId,
+                    // 'company_id' => $companyId,
                     'otp' => $otp,
                     'registration_number' => $registrationNumber,
                     'is_accept_terms' => $isAcceptTerms
