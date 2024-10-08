@@ -3,9 +3,10 @@
 
 Options -Indexes
 <IfModule mod_headers.c>
-     Header set Access-Control-Allow-Origin "http://localhost:5173"
+    Header set Access-Control-Allow-Origin "http://localhost:5173"
     Header set Access-Control-Allow-Methods "GET, POST, OPTIONS, PUT, DELETE"
     Header set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+	Header set Access-Control-Allow-Credentials "true"
     Header set Content-Type "application/json"
 </IfModule>
 # ----------------------------------------------------------------------

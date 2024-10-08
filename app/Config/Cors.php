@@ -18,6 +18,7 @@ class Cors extends BaseConfig
      *      allowedOrigins: list<string>,
      *      allowedOriginsPatterns: list<string>,
      *      supportsCredentials: bool,
+     *      Credentials: bool,
      *      allowedHeaders: list<string>,
      *      exposedHeaders: list<string>,
      *      allowedMethods: list<string>,
@@ -28,6 +29,7 @@ class Cors extends BaseConfig
         'allowedOrigins'         => ['http://localhost:5173'], // Allowed origin
         'allowedOriginsPatterns' => [],
         'supportsCredentials'    => true, // Allow sending credentials
+        'Credentials'            =>true,
         'allowedHeaders'         => ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
         'exposedHeaders'         => [],
         'allowedMethods'         => ['GET', 'POST', 'OPTIONS', 'PUT', 'DELETE'],
