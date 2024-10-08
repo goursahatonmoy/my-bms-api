@@ -29,6 +29,7 @@ class Login extends BaseController
         $userPass = $data->user_pass;
         $loginModel = new LoginModel();
         $buildingModel = new BuildingModel();
+        $session = service('session');
         // $data = $loginModel->findAll();
         $userInfo = $loginModel->where('email', $email)->where('user_pass', md5($userPass))->first();
 
@@ -67,8 +68,9 @@ class Login extends BaseController
                         //     $allBuildingInfo
                         // ]
                     ];
-                $this->session->set($userInfo);
-                $this->session->set($buildingInfo);
+
+                $session->set($userInfo);
+                $session->set($buildingInfo);
 
             } else {
                 $response =
@@ -105,7 +107,8 @@ class Login extends BaseController
     public function userInfo()
     {
         $loginModel = new LoginModel();
-        $userId = $this->session->get('user_id');
+        $session = service('session');
+        $userId = $session->get('user_id');
         $userInfo = $loginModel->where('user_id', $userId)->first();
         $resData = [
             'error' => false,
@@ -122,7 +125,8 @@ class Login extends BaseController
     public function buildingInfo()
     {
         $buildingModel = new BuildingModel();
-        $companyID = $this->session->get('user_id');
+        $session = service('session');
+        $companyID = $session->get('user_id');
         $allBuildingInfo = $buildingModel->where('company_id', $companyID)->findAll();
         $resData = [
             'error' => false,
