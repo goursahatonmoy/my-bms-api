@@ -6,7 +6,8 @@ use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Filters\CSRF;
 use CodeIgniter\Filters\DebugToolbar;
 use CodeIgniter\Filters\Honeypot;
- 
+use CodeIgniter\Filters\Cors;
+
 class Filters extends BaseConfig
 {
     /**
@@ -17,6 +18,7 @@ class Filters extends BaseConfig
      */
     public $aliases = [
         'csrf'     => CSRF::class,
+        'cors'     => Cors::class,
         'toolbar'  => DebugToolbar::class,
         'honeypot' => Honeypot::class,
         'authFilter' => \App\Filters\AuthFilter::class,
@@ -28,14 +30,14 @@ class Filters extends BaseConfig
      *
      * @var array
      */
-    public $globals = [
+    public array $globals = [
         'before' => [
-            // 'honeypot',
-            // 'csrf',
+            'authFilter' => ['except' => ['login', 'register', 'fetch/*', '/']],
+            'cors', // Apply CORS filter globally
         ],
-        'after'  => [
-            'toolbar',
+        'after' => [
             // 'honeypot',
+            // 'secureheaders',
         ],
     ];
  
