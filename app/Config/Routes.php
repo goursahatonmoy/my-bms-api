@@ -7,13 +7,13 @@ use CodeIgniter\Router\RouteCollection;
  */
 $routes->get('/', 'Home::index');
 
-$routes->get('/welcome', 'Home::index');
+$routes->get('welcome', 'Home::index');
 
 //NUMBER VERIFICATION
-$routes->post('/number-verification', "Registration::numberVerification");
+$routes->post('number-verification', "Registration::numberVerification");
 
 //REGISTRATION
-$routes->post('/registration', "Registration::newRegistration");
+$routes->post('registration', "Registration::newRegistration");
 
 //LOGIN
 $routes->post('login', 'Login::index');
