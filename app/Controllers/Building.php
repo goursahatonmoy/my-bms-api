@@ -37,7 +37,10 @@ class Building extends BaseController
         if ($data->photo == null) {
             $photo = '';
         } else {
-            $photo = $data->photo;
+            $img = file_get_contents($data->photo);
+            // Encode the image string data into base64
+            $imgEncode = base64_encode($img);
+            $photo = $imgEncode;
         }
         $buildingRules = $data->buildingRules;
         $status = $data->status;

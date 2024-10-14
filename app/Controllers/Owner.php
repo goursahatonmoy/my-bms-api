@@ -21,13 +21,18 @@ class Owner extends BaseController
     {
 
         $data = $this->request->getJSON();
-        $companyID = $this->session->get('user_id');
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
         $get_current_datetime = date("Y-m-d h:i:s");
         $ownerModel = new OwnerModel();
         if ($data->photo == null) {
             $image = '';
         } else {
-            $image = $data->photo;
+            $img = file_get_contents($data->photo);
+            // Encode the image string data into base64
+            $imgEncode = base64_encode($img);
+            $image = $imgEncode;
         }
 
         $datas = [
@@ -51,7 +56,10 @@ class Owner extends BaseController
 
                 foreach ($ownerUnits as $unit) {
 
-                    $unitData = $unitModel->where('id', $unit->unitId)->where('floor_id', $unit->floorId)->where('building_id', $unit->buildingId)->where('company_id', $companyID)->first();
+                    $unitData = $unitModel->where('id', $unit->unitId)->where('floor_id', $unit->floorId)->where('building_id', $buildingId)->where('company_id', $companyID)->first();
+
+                    // var_dump($unitModel->getLastQuery());
+                    // die();
 
                     $data = [
                         'owner_id' => $insertedId,
