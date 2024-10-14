@@ -51,7 +51,7 @@ class Owner extends BaseController
 
                 foreach ($ownerUnits as $unit) {
 
-                    $unitData = $unitModel->where('id', $unit->unitId)->where('floor_id', $unit->floorId)->where('building_id', $unit->biuldingId)->where('company_id', $companyID)->first();
+                    $unitData = $unitModel->where('id', $unit->unitId)->where('floor_id', $unit->floorId)->where('building_id', $unit->buildingId)->where('company_id', $companyID)->first();
 
                     $data = [
                         'owner_id' => $insertedId,
