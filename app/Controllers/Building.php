@@ -1,5 +1,6 @@
 <?php
 namespace App\Controllers;
+use App\Models\UnitRentModel;
 use CodeIgniter\Controller;
 use \Firebase\JWT\JWT;
 use App\Models\BuildingModel;
@@ -210,6 +211,67 @@ class Building extends BaseController
         $buildingModel = new UnitModel();
         $data = $buildingModel->allUnits($companyID,$buildingId);
         return $this->response->setJSON($data);
+    }
+
+    //add rent
+    public function addRent(){
+        $unitRentModel = new UnitRentModel();
+        $data = $this->request->getJSON();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+        $issueDate = date("Y-m-d", strtotime($data->issueDate));
+        $paidDate = date("Y-m-d", strtotime($data->paidDate));
+
+
+
+        $data = [
+            'building_id' => $buildingId,
+            'company_id' => $companyID,
+            'floor_id' =>  $data->floorId,
+            'unit_id' => $data->unitId,
+            'renter_id' => $data->renterId,
+            'type' => $data->type,
+            'rent_month' => $data->rentMonth,
+            'rent_year' => $data->rentYear,
+            'bill_status' => $data->billStatus,
+            'total_rent' => $data->totalRent,
+            'water_bill' => $data->waterBill,
+            'electric_bill' => $data->electricBill,
+            'gas_bill' => $data->gasBill,
+            'security_bill' => $data->securityBill,
+            'utility_bill' => $data->utilityBill,
+            'other_bill' => $data->otherBill,
+            'rent' => $data->rent,
+            'issue_date' => $issueDate,
+            'paid_date' => $paidDate,
+
+
+        ];
+
+        $saveData = $unitRentModel->save($data);
+
+        if ($saveData) {
+
+            $response =
+                [
+                    'message' => 'Rent Added Successfully!!',
+                    'status' => 201,
+                    'data' => [
+                        $data
+                    ]
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+        
     }
 
 

@@ -31,6 +31,7 @@ $routes->post('floor-create', "Floor::createFloor", ['filter' => 'authFilter']);
 
 //BUILDING
 $routes->post('add-new-building', "Building::createBuilding", ['filter' => 'authFilter']);
+$routes->post('rent-collection/add-rent', "Building::addRent", ['filter' => 'authFilter']);
 
 //Floor Information
 $routes->post('floor-information/add-floor', "Building::createFloor", ['filter' => 'authFilter']);//new floor
