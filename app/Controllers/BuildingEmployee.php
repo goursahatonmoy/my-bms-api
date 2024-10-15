@@ -16,16 +16,17 @@ class BuildingEmployee extends BaseController
         header('Content-type: application/json');
     }
     use ResponseTrait;
+    //Add Employee
     public function addEmployee()
     {
-        $employeeModel =new EmployeeModel();
+        $employeeModel = new EmployeeModel();
         $data = $this->request->getJSON();
         $session = service('session');
         $companyID = $session->get('user_id');
         $buildingId = $session->get('buildingId');
 
         if ($data->photo == null) {
-            $photo = '';
+            $image = '';
         } else {
             $img = file_get_contents($data->photo);
             // Encode the image string data into base64
@@ -53,11 +54,11 @@ class BuildingEmployee extends BaseController
             'photo' => $image,
             'company_id' => $companyID,
             'building_id' => $buildingId
-            
+
         ];
 
         $saveData = $employeeModel->save($data);
-         if($saveData) {
+        if ($saveData) {
 
             $response =
                 [
@@ -69,7 +70,7 @@ class BuildingEmployee extends BaseController
                 ];
             // $this->response->redirect(site_url('/logout/4'));
 
-        }else {
+        } else {
             $response =
                 [
                     'message' => 'Faild!!',
@@ -78,11 +79,39 @@ class BuildingEmployee extends BaseController
         }
 
         return $this->response->setJSON($response);
-        
+
 
     }
 
+    //Get All Employee
+    public function buildingAllEmployee(){
+        $buildingEmployeeModel =  new EmployeeModel();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
 
+        $data = $buildingEmployeeModel->where('company_id',$companyID)->where('building_id',$buildingId)->findAll();
+        // var_dump($buildingEmployeeModel->getLastQuery());
+        // die();
+
+        if(isset($data)){
+            $response = [
+                'status' => 200,
+                'message' => 'All employee',
+                'data' => [
+                    $data
+                ]
+
+            ];
+        }else{
+            $response = [
+                'status' => 201,
+                'message' => 'Employee list empty!!'
+            ];
+        }
+        return $this->response->setJSON($response);
+
+    }
 
 
 }
