@@ -98,9 +98,8 @@ class BuildingEmployee extends BaseController
             $response = [
                 'status' => 200,
                 'message' => 'All employee',
-                'data' => [
-                    $data
-                ]
+                'data' => $data
+                
 
             ];
         }else{
