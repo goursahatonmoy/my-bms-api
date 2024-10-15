@@ -63,7 +63,7 @@ class BuildingEmployee extends BaseController
 
             $response =
                 [
-                    'message' => 'Employee Created Succesfully!!',
+                    'message' => 'Employee Created Successfully!!',
                     'status' => 201,
                     'data' => [
                         $data
@@ -139,7 +139,7 @@ class BuildingEmployee extends BaseController
 
             $response =
                 [
-                    'message' => 'Employee Salary Entry Succesfully!!',
+                    'message' => 'Employee Salary Entry Successfully!!',
                     'status' => 201,
                     'data' => [
                         $data

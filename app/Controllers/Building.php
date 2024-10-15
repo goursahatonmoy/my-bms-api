@@ -79,7 +79,7 @@ class Building extends BaseController
         if ($saveData && $buildingInfo > 0) {
             $response =
                 [
-                    'message' => 'Building Created Succesfully',
+                    'message' => 'Building Created Successfully',
                     'status' => 200,
                     'data' => [
                         $data
@@ -90,7 +90,7 @@ class Building extends BaseController
 
             $response =
                 [
-                    'message' => 'First Building Created Succesfully!!',
+                    'message' => 'First Building Created Successfully!!',
                     'status' => 201,
                     'data' => [
                         $data

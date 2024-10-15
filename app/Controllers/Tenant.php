@@ -58,7 +58,7 @@ class Tenant extends BaseController
         if (isset($saveData)) {
             $response =
                 [
-                    'message' => 'Tenant Added Succesfully!!',
+                    'message' => 'Tenant Added Successfully!!',
                     'status' => 201,
                     'saveData' => [
                         $dataArr

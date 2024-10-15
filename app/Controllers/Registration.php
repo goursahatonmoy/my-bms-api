@@ -168,7 +168,7 @@ class Registration extends BaseController
                 if ($saveData == 1) {
                     $response =
                         [
-                            'message' => 'Registration Succesfully Done',
+                            'message' => 'Registration Successfully Done',
                             'status' => 201,
                             'data' => [
                                 $data

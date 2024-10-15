@@ -72,7 +72,7 @@ class Owner extends BaseController
             }
             $response =
                 [
-                    'message' => 'Owner Added Succesfully Done',
+                    'message' => 'Owner Added Successfully Done',
                     'status' => 201,
                     'unitData' => [
                         $data
