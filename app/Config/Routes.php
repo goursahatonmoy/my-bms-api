@@ -49,6 +49,7 @@ $routes->post('tenant-information/add-tenant', "Tenant::addTenant", ['filter' =>
 // employee-information/add-employee
 $routes->post('employee-information/add-employee', "BuildingEmployee::addEmployee", ['filter' => 'authFilter']);
 $routes->get("get-all-employee", "BuildingEmployee::buildingAllEmployee", ['filter' => 'authFilter']);
+$routes->post('employee-information/salary-entry', "BuildingEmployee::employeeSalaryEntry", ['filter' => 'authFilter']);
 
 
 

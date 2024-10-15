@@ -1,6 +1,7 @@
 <?php
 namespace App\Controllers;
 use App\Models\EmployeeModel;
+use App\Models\EmployeeSalaryModel;
 use CodeIgniter\Controller;
 use \Firebase\JWT\JWT;
 use CodeIgniter\API\ResponseTrait;
@@ -84,31 +85,79 @@ class BuildingEmployee extends BaseController
     }
 
     //Get All Employee
-    public function buildingAllEmployee(){
-        $buildingEmployeeModel =  new EmployeeModel();
+    public function buildingAllEmployee()
+    {
+        $buildingEmployeeModel = new EmployeeModel();
         $session = service('session');
         $companyID = $session->get('user_id');
         $buildingId = $session->get('buildingId');
 
-        $data = $buildingEmployeeModel->where('company_id',$companyID)->where('building_id',$buildingId)->findAll();
+        $data = $buildingEmployeeModel->where('company_id', $companyID)->where('building_id', $buildingId)->findAll();
         // var_dump($buildingEmployeeModel->getLastQuery());
         // die();
 
-        if(isset($data)){
+        if (isset($data)) {
             $response = [
                 'status' => 200,
                 'message' => 'All employee',
                 'data' => $data
-                
+
 
             ];
-        }else{
+        } else {
             $response = [
                 'status' => 201,
                 'message' => 'Employee list empty!!'
             ];
         }
         return $this->response->setJSON($response);
+
+    }
+
+    //Employee Salary Entry
+    public function employeeSalaryEntry()
+    {
+        $employeeSalaryModel = new EmployeeSalaryModel();
+        $data = $this->request->getJSON();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+        $issueDate = date("Y-m-d", strtotime($data->issueDate));
+
+        $data = [
+            'employee_id' => $data->employeeInfo->id,
+            'company_id' => $companyID,
+            'building_id' => $buildingId,
+            'salary_month' => $data->salaryMonth,
+            'salary_year' => $data->salaryYear,
+            'issue_date' => $issueDate,
+
+        ];
+        $saveData = $employeeSalaryModel->save($data);
+
+        if ($saveData) {
+
+            $response =
+                [
+                    'message' => 'Employee Salary Entry Succesfully!!',
+                    'status' => 201,
+                    'data' => [
+                        $data
+                    ]
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+
+
+
 
     }
 
