@@ -274,6 +274,38 @@ class Building extends BaseController
         
     }
 
+    //renter list
+    public function renterList(){
+        $unitRentModel = new UnitRentModel();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+
+        $saveData = $unitRentModel->get_renter_list($companyID,$buildingId);
+        // var_dump($saveData->getLastQuery());
+        // die();
+
+        if ($saveData) {
+
+            $response =
+                [
+                    'status' => 200,
+                    'data'      => $saveData
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+
+
+    }
+
 
 }
 
