@@ -285,7 +285,7 @@ class Building extends BaseController
         // var_dump($saveData->getLastQuery());
         // die();
 
-        if ($saveData) {
+        // if ($saveData) {
 
             $response =
                 [
@@ -293,13 +293,13 @@ class Building extends BaseController
                     'data'      => $saveData
                 ];
 
-        } else {
-            $response =
-                [
-                    'message' => 'Faild!!',
-                    'status' => 500
-                ];
-        }
+        // } else {
+        //     $response =
+        //         [
+        //             'message' => 'Faild!!',
+        //             'status' => 500
+        //         ];
+        // }
 
         return $this->response->setJSON($response);
 
