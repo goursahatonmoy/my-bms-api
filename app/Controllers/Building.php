@@ -1,5 +1,6 @@
 <?php
 namespace App\Controllers;
+use App\Models\BuildingMantenceCostModel;
 use App\Models\UnitRentModel;
 use CodeIgniter\Controller;
 use \Firebase\JWT\JWT;
@@ -49,7 +50,7 @@ class Building extends BaseController
         $companyID = $session->get('user_id');
 
         $buildingModel = new BuildingModel();
-        $buildingInfo = $buildingModel->where('company_id',$companyID)->first();
+        $buildingInfo = $buildingModel->where('company_id', $companyID)->first();
         // $return = base_url("/logout/$companyID");
         // $this->response->redirect(site_url('/logout/4'));
 
@@ -87,7 +88,7 @@ class Building extends BaseController
                     ]
                 ];
 
-        }else if($saveData && $buildingInfo == 0) {
+        } else if ($saveData && $buildingInfo == 0) {
 
             $response =
                 [
@@ -99,7 +100,7 @@ class Building extends BaseController
                 ];
             // $this->response->redirect(site_url('/logout/4'));
 
-        }else {
+        } else {
             $response =
                 [
                     'message' => 'Faild!!',
@@ -157,7 +158,7 @@ class Building extends BaseController
         $buildingId = $session->get('buildingId');
 
         $buildingModel = new FloorModel();
-        $data = $buildingModel->allFloors($companyID,$buildingId);
+        $data = $buildingModel->allFloors($companyID, $buildingId);
         return $this->response->setJSON($data);
     }
 
@@ -209,12 +210,13 @@ class Building extends BaseController
         $buildingId = $session->get('buildingId');
 
         $buildingModel = new UnitModel();
-        $data = $buildingModel->allUnits($companyID,$buildingId);
+        $data = $buildingModel->allUnits($companyID, $buildingId);
         return $this->response->setJSON($data);
     }
 
     //add rent
-    public function addRent(){
+    public function addRent()
+    {
         $unitRentModel = new UnitRentModel();
         $data = $this->request->getJSON();
         $session = service('session');
@@ -228,7 +230,7 @@ class Building extends BaseController
         $data = [
             'building_id' => $buildingId,
             'company_id' => $companyID,
-            'floor_id' =>  $data->floorId,
+            'floor_id' => $data->floorId,
             'unit_id' => $data->unitId,
             'renter_id' => $data->renterId,
             'type' => $data->type,
@@ -271,27 +273,28 @@ class Building extends BaseController
         }
 
         return $this->response->setJSON($response);
-        
+
     }
 
     //renter list
-    public function renterList(){
+    public function renterList()
+    {
         $unitRentModel = new UnitRentModel();
         $session = service('session');
         $companyID = $session->get('user_id');
         $buildingId = $session->get('buildingId');
 
-        $saveData = $unitRentModel->get_renter_list($companyID,$buildingId);
+        $saveData = $unitRentModel->get_renter_list($companyID, $buildingId);
         // var_dump($saveData->getLastQuery());
         // die();
 
         // if ($saveData) {
 
-            $response =
-                [
-                    'status' => 200,
-                    'data'      => $saveData
-                ];
+        $response =
+            [
+                'status' => 200,
+                'data' => $saveData
+            ];
 
         // } else {
         //     $response =
@@ -302,6 +305,55 @@ class Building extends BaseController
         // }
 
         return $this->response->setJSON($response);
+
+
+    }
+
+    //add building manitence cost
+    public function maintenanceCost()
+    {
+
+        $BuildingMantenceCostModel = new BuildingMantenceCostModel();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+        $data = $this->request->getJSON();
+        $issueDate = date("Y-m-d", strtotime($data->date));
+
+
+        $data = [
+            'maintenance_title' => $data->maintenanceTitle,
+            'amount' => $data->amount,
+            'maintanence_date' => $issueDate,
+            'month' => $data->month,
+            'year' => $data->year,
+            'details' => $data->details,
+            'building_id' => $data->buildingId,
+            'company_id' => $companyID
+
+        ];
+
+        $saveData = $BuildingMantenceCostModel->save($data);
+        if ($saveData) {
+
+            $response =
+                [
+                    'status' => 200,
+                    'message' => "Added Sucessfully Done!!",
+                    'error' => false
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+
+
 
 
     }

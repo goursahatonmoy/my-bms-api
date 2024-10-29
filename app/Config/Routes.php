@@ -33,6 +33,7 @@ $routes->post('floor-create', "Floor::createFloor", ['filter' => 'authFilter']);
 $routes->post('add-new-building', "Building::createBuilding", ['filter' => 'authFilter']);
 $routes->post('rent-collection/add-rent', "Building::addRent", ['filter' => 'authFilter']);
 $routes->get('rent-collection/renter_list', "Building::renterList", ['filter' => 'authFilter']);
+$routes->post('maintenance-cost/add-maintenance-cost', "Building::maintenanceCost", ['filter' => 'authFilter']);
 
 //Floor Information
 $routes->post('floor-information/add-floor', "Building::createFloor", ['filter' => 'authFilter']);//new floor

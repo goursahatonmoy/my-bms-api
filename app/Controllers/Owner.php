@@ -100,8 +100,8 @@ class Owner extends BaseController
         $session = service('session');
         $companyID = $session->get('user_id');
         $buildingId = $session->get('buildingId');
-        $get_current_datetime = date("Y-m-d");
         $data = $this->request->getJSON();
+        $issueDate = date("Y-m-d", strtotime($data->issueDate));
 
         $data = [
             'owner_id' => $data->ownerId,
@@ -116,7 +116,7 @@ class Owner extends BaseController
             'utility_bill' => $data->utilityBill,
             'other_bill' => $data->otherBill,
             'total_rent' => $data->totalRent,
-            'issue_date' => $get_current_datetime,
+            'issue_date' => $issueDate,
             'building_id' => $buildingId,
             'company_id' => $companyID
         ];
