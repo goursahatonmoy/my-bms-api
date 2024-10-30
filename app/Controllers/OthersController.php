@@ -7,6 +7,7 @@ use App\Models\EmployeeNoticeModel;
 use App\Models\ManagementTypeModel;
 use App\Models\MeetingModel;
 use App\Models\OwnerNoticeModel;
+use App\Models\SmsModel;
 use App\Models\TenantNoticeModel;
 use App\Models\UtilityBillSettingModel;
 use CodeIgniter\Controller;
@@ -341,7 +342,7 @@ class OthersController extends BaseController
         return $this->response->setJSON($response);
     }
 
-    //add emaiul setup
+    //add email setup
     public function EmailSetup()
     {
         $EmailModel = new EmailModel();
@@ -357,6 +358,43 @@ class OthersController extends BaseController
             'smtp_password' => $data->smtpPassword,
             'smtp_host' => $data->smtpHost,
             'smtp_secure' => $data->smtpSecure,
+            'building_id' => $buildingId,
+            'company_id' => $companyID,
+        ];
+
+        $saveData = $EmailModel->save($data);
+        if ($saveData) {
+
+            $response =
+                [
+                    'status' => 200,
+                    'message' => "Added Sucessfully Done!!",
+                    'error' => false
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+    }
+    //add sms setup
+    public function SmsSetup()
+    {
+        $EmailModel = new SmsModel();
+        $data = $this->request->getJSON();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+
+        $data = [
+            'username' => $data->username,
+            'password' => $data->password,
+            'apiKey' => $data->apiKey,
             'building_id' => $buildingId,
             'company_id' => $companyID,
         ];

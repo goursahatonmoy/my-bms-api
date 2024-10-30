@@ -71,6 +71,7 @@ $routes->post('settings/bill-type-add', "OthersController::AddBillType", ['filte
 $routes->post('settings/utility-bill', "OthersController::AddUtilityBill", ['filter' => 'authFilter']);
 $routes->post('settings/management-member-type', "OthersController::AddMemberType", ['filter' => 'authFilter']);
 $routes->post('settings/email', "OthersController::EmailSetup", ['filter' => 'authFilter']);
+$routes->post('settings/sms', "OthersController::SmsSetup", ['filter' => 'authFilter']);
 
 
 
