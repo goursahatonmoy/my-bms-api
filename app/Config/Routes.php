@@ -43,6 +43,7 @@ $routes->get('floor-information/floor-list', "Building::getAllFloors", ['filter'
 //Units Information
 $routes->post('unit-information/add-unit', "Building::createUnits", ['filter' => 'authFilter']);//new units
 $routes->get('unit-information/get-all-units', "Building::getAllUnits", ['filter' => 'authFilter']);//get all units
+$routes->post('units-fund/add-fund', "Building::AddUnitFund", ['filter' => 'authFilter']);//new units
 
 //owner-information/add-owner
 $routes->post('owner-information/add-owner', "Owner::addOwner", ['filter' => 'authFilter']);

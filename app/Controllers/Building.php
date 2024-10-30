@@ -2,6 +2,7 @@
 namespace App\Controllers;
 use App\Models\BuildingMaintenanceModel;
 use App\Models\BuildingMantenceCostModel;
+use App\Models\OwnerUnitFundModel;
 use App\Models\UnitRentModel;
 use CodeIgniter\Controller;
 use \Firebase\JWT\JWT;
@@ -215,6 +216,51 @@ class Building extends BaseController
         return $this->response->setJSON($data);
     }
 
+    //add unit fund by owner wise
+    public function AddUnitFund()
+    {
+
+        $OwnerUnitFundModel = new OwnerUnitFundModel();
+        $data = $this->request->getJSON();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+        $date = date("Y-m-d", strtotime($data->date));
+
+
+        $data = [
+            'owner_id' => $data->ownerId,
+            'month' => $data->month,
+            'year' => $data->year,
+            'date' => $date,
+            'amount' => $data->amount,
+            'purpose' => $data->purpose,
+            'building_id' => $buildingId,
+            'company_id' => $companyID
+        ];
+
+        $saveData = $OwnerUnitFundModel->save($data);
+        if ($saveData) {
+
+            $response =
+                [
+                    'status' => 200,
+                    'message' => "Added Sucessfully Done!!",
+                    'error' => false
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+
+    }
+
     //add rent
     public function addRent()
     {
@@ -360,7 +406,8 @@ class Building extends BaseController
     }
 
     //add building management member
-    public function ManagementMemberAdd(){
+    public function ManagementMemberAdd()
+    {
 
         $BuildingMaintenanceModel = new BuildingMaintenanceModel();
         $data = $this->request->getJSON();
@@ -381,7 +428,7 @@ class Building extends BaseController
         $endingDate = date("Y-m-d", strtotime($data->endingDate));
 
         $data = [
-            'building_id' => $data->buildingId,
+            'building_id' => $buildingId,
             'name' => $data->name,
             'email' => $data->email,
             'contact' => $data->contact,
