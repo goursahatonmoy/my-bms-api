@@ -2,10 +2,13 @@
 namespace App\Controllers;
 use App\Models\BillTypeModel;
 use App\Models\BuildingAssignAdminModel;
+use App\Models\EmailModel;
 use App\Models\EmployeeNoticeModel;
+use App\Models\ManagementTypeModel;
 use App\Models\MeetingModel;
 use App\Models\OwnerNoticeModel;
 use App\Models\TenantNoticeModel;
+use App\Models\UtilityBillSettingModel;
 use CodeIgniter\Controller;
 use \Firebase\JWT\JWT;
 use CodeIgniter\API\ResponseTrait;
@@ -229,6 +232,7 @@ class OthersController extends BaseController
         return $this->response->setJSON($response);
     }
 
+    //add bill type
     public function AddBillType()
     {
         $BillTypeModel = new BillTypeModel();
@@ -264,5 +268,118 @@ class OthersController extends BaseController
         return $this->response->setJSON($response);
     }
 
+    //add utility bill
+    public function AddUtilityBill()
+    {
+        $UtilityBillSettingModel = new UtilityBillSettingModel();
+        $data = $this->request->getJSON();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+
+        $data = [
+            'gas_bill' => $data->gasBill,
+            'security_bill' => $data->securityBill,
+            'building_id' => $buildingId,
+            'company_id' => $companyID,
+        ];
+
+        $saveData = $UtilityBillSettingModel->save($data);
+        if ($saveData) {
+
+            $response =
+                [
+                    'status' => 200,
+                    'message' => "Added Sucessfully Done!!",
+                    'error' => false
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+    }
+
+    //add member type
+    public function AddMemberType()
+    {
+        $ManagementTypeModel = new ManagementTypeModel();
+        $data = $this->request->getJSON();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+
+        $data = [
+            'member_type' => $data->memberType,
+            'building_id' => $buildingId,
+            'company_id' => $companyID,
+        ];
+
+        $saveData = $ManagementTypeModel->save($data);
+        if ($saveData) {
+
+            $response =
+                [
+                    'status' => 200,
+                    'message' => "Added Sucessfully Done!!",
+                    'error' => false
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+    }
+
+    //add emaiul setup
+    public function EmailSetup()
+    {
+        $EmailModel = new EmailModel();
+        $data = $this->request->getJSON();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+
+        $data = [
+            'mail_protocol' => $data->mailProtocol,
+            'smtp_hostname' => $data->smtpHostName,
+            'smtp_username' => $data->smtpUsername,
+            'smtp_password' => $data->smtpPassword,
+            'smtp_host' => $data->smtpHost,
+            'smtp_secure' => $data->smtpSecure,
+            'building_id' => $buildingId,
+            'company_id' => $companyID,
+        ];
+
+        $saveData = $EmailModel->save($data);
+        if ($saveData) {
+
+            $response =
+                [
+                    'status' => 200,
+                    'message' => "Added Sucessfully Done!!",
+                    'error' => false
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+    }
 
 }

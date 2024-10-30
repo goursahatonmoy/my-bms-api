@@ -68,7 +68,9 @@ $routes->post('notice-board/add-employee-notice', "OthersController::AddEmployee
 $routes->post('notice-board/add-owner-notice', "OthersController::AddOwnerNotice", ['filter' => 'authFilter']);
 $routes->post('settings/admin-setup', "OthersController::AddBuildingAdmin", ['filter' => 'authFilter']);
 $routes->post('settings/bill-type-add', "OthersController::AddBillType", ['filter' => 'authFilter']);
-
+$routes->post('settings/utility-bill', "OthersController::AddUtilityBill", ['filter' => 'authFilter']);
+$routes->post('settings/management-member-type', "OthersController::AddMemberType", ['filter' => 'authFilter']);
+$routes->post('settings/email', "OthersController::EmailSetup", ['filter' => 'authFilter']);
 
 
 
