@@ -4,6 +4,7 @@ use App\Models\BuildingDepositModel;
 use App\Models\BuildingMaintenanceModel;
 use App\Models\BuildingMantenceCostModel;
 use App\Models\OwnerUnitFundModel;
+use App\Models\UnitComplainModel;
 use App\Models\UnitRentModel;
 use CodeIgniter\Controller;
 use \Firebase\JWT\JWT;
@@ -241,6 +242,47 @@ class Building extends BaseController
         ];
 
         $saveData = $OwnerUnitFundModel->save($data);
+        if ($saveData) {
+
+            $response =
+                [
+                    'status' => 200,
+                    'message' => "Added Sucessfully Done!!",
+                    'error' => false
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+
+    }
+
+    //add unit complain
+    public function AddUnitComplain(){
+        //for super admin
+        $UnitComplainModel = new UnitComplainModel();
+        $data = $this->request->getJSON();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+        $complain_date = date("Y-m-d", strtotime($data->date));
+
+
+        $data = [
+            'title' => $data->title,
+            'description' => $data->description,
+            'complain_date' => $complain_date,
+            'building_id' => $buildingId,
+            'company_id' => $companyID
+        ];
+
+        $saveData = $UnitComplainModel->save($data);
         if ($saveData) {
 
             $response =
