@@ -1,0 +1,104 @@
+<?php
+namespace App\Controllers;
+use App\Models\MeetingModel;
+use App\Models\TenantNoticeModel;
+use CodeIgniter\Controller;
+use \Firebase\JWT\JWT;
+use CodeIgniter\API\ResponseTrait;
+
+class OthersController extends BaseController
+{
+    public function __construct()
+    {
+        header("Access-Control-Allow-Origin: *");
+        header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+        header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding");
+        header("Access-Control-Allow-Credentials: true");
+        header('Content-type: application/json');
+    }
+    use ResponseTrait;
+    //Add Building Meeting
+    public function addMeeting()
+    {
+        $MeetingModel = new MeetingModel();
+        $data = $this->request->getJSON();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+        $meeting_date = date("Y-m-d", strtotime($data->date));
+
+
+        $data = [
+            'title' => $data->title,
+            'description' => $data->description,
+            'meeting_date' => $meeting_date,
+            'building_id' => $buildingId,
+            'company_id' => $companyID
+        ];
+
+        $saveData = $MeetingModel->save($data);
+        if ($saveData) {
+
+            $response =
+                [
+                    'status' => 200,
+                    'message' => "Added Sucessfully Done!!",
+                    'error' => false
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+    }
+    //add tenant notice
+    public function AddTenantNotice()
+    {
+        $TenantNoticeModel = new TenantNoticeModel();
+        $data = $this->request->getJSON();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+        $notice_date = date("Y-m-d", strtotime($data->date));
+
+
+        $data = [
+            'title' => $data->title,
+            'description' => $data->description,
+            'notice_date' => $notice_date,
+            'status' => $data->status,
+            'building_id' => $buildingId,
+            'company_id' => $companyID
+        ];
+
+        $saveData = $TenantNoticeModel->save($data);
+        if ($saveData) {
+
+            $response =
+                [
+                    'status' => 200,
+                    'message' => "Added Sucessfully Done!!",
+                    'error' => false
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+    }
+
+
+
+
+
+}
