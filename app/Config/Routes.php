@@ -64,6 +64,7 @@ $routes->post('employee-information/salary-entry', "BuildingEmployee::employeeSa
 //others route
 $routes->post('meeting/add-meeting', "OthersController::addMeeting", ['filter' => 'authFilter']);
 $routes->post('tenant-notice/add-notice-board', "OthersController::AddTenantNotice", ['filter' => 'authFilter']);
+$routes->post('notice-board/add-employee-notice', "OthersController::AddEmployeeNotice", ['filter' => 'authFilter']);
 
 
 
