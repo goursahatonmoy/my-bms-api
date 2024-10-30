@@ -67,6 +67,7 @@ $routes->post('tenant-notice/add-notice-board', "OthersController::AddTenantNoti
 $routes->post('notice-board/add-employee-notice', "OthersController::AddEmployeeNotice", ['filter' => 'authFilter']);
 $routes->post('notice-board/add-owner-notice', "OthersController::AddOwnerNotice", ['filter' => 'authFilter']);
 $routes->post('settings/admin-setup', "OthersController::AddBuildingAdmin", ['filter' => 'authFilter']);
+$routes->post('settings/bill-type-add', "OthersController::AddBillType", ['filter' => 'authFilter']);
 
 
 

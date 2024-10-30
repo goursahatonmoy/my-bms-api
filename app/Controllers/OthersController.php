@@ -1,5 +1,6 @@
 <?php
 namespace App\Controllers;
+use App\Models\BillTypeModel;
 use App\Models\BuildingAssignAdminModel;
 use App\Models\EmployeeNoticeModel;
 use App\Models\MeetingModel;
@@ -208,6 +209,41 @@ class OthersController extends BaseController
         ];
 
         $saveData = $BuildingAssignAdminModel->save($data);
+        if ($saveData) {
+
+            $response =
+                [
+                    'status' => 200,
+                    'message' => "Added Sucessfully Done!!",
+                    'error' => false
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+    }
+
+    public function AddBillType()
+    {
+        $BillTypeModel = new BillTypeModel();
+        $data = $this->request->getJSON();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+
+        $data = [
+            'bill_type' => $data->billType,
+            'building_id' => $buildingId,
+            'company_id' => $companyID,
+        ];
+
+        $saveData = $BillTypeModel->save($data);
         if ($saveData) {
 
             $response =
