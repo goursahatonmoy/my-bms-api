@@ -2,6 +2,7 @@
 namespace App\Controllers;
 use App\Models\EmployeeNoticeModel;
 use App\Models\MeetingModel;
+use App\Models\OwnerNoticeModel;
 use App\Models\TenantNoticeModel;
 use CodeIgniter\Controller;
 use \Firebase\JWT\JWT;
@@ -137,8 +138,46 @@ class OthersController extends BaseController
 
         return $this->response->setJSON($response);
     }
+    //add owner notice
+    public function AddOwnerNotice()
+    {
+        $OwnerNoticeModel = new OwnerNoticeModel();
+        $data = $this->request->getJSON();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+        $notice_date = date("Y-m-d", strtotime($data->date));
 
 
+        $data = [
+            'title' => $data->title,
+            'description' => $data->description,
+            'notice_date' => $notice_date,
+            'status' => $data->status,
+            'building_id' => $buildingId,
+            'company_id' => $companyID
+        ];
+
+        $saveData = $OwnerNoticeModel->save($data);
+        if ($saveData) {
+
+            $response =
+                [
+                    'status' => 200,
+                    'message' => "Added Sucessfully Done!!",
+                    'error' => false
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+    }
 
 
 }
