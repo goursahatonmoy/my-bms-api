@@ -1,5 +1,6 @@
 <?php
 namespace App\Controllers;
+use App\Models\BuildingMaintenanceModel;
 use App\Models\BuildingMantenceCostModel;
 use App\Models\UnitRentModel;
 use CodeIgniter\Controller;
@@ -355,6 +356,68 @@ class Building extends BaseController
 
 
 
+
+    }
+
+    //add building management member
+    public function ManagementMemberAdd(){
+
+        $BuildingMaintenanceModel = new BuildingMaintenanceModel();
+        $data = $this->request->getJSON();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+
+        if ($data->photo == null) {
+            $photo = '';
+        } else {
+            $img = file_get_contents($data->photo);
+            // Encode the image string data into base64
+            $imgEncode = base64_encode($img);
+            $photo = $imgEncode;
+        }
+
+        $joiningDate = date("Y-m-d", strtotime($data->joiningDate));
+        $endingDate = date("Y-m-d", strtotime($data->endingDate));
+
+        $data = [
+            'building_id' => $data->buildingId,
+            'name' => $data->name,
+            'email' => $data->email,
+            'contact' => $data->contact,
+            'password' => md5($data->password),
+            'present_address' => $data->presentAddress,
+            'permanent_address' => $data->permanentAddress,
+            'nid' => $data->nid,
+            'member_type' => $data->memberType,
+            'joining_date' => $joiningDate,
+            'ending_date' => $endingDate,
+            'status' => $data->status,
+            'photo' => $photo,
+            'company_id' => $companyID,
+
+
+        ];
+
+        $saveData = $BuildingMaintenanceModel->save($data);
+        if ($saveData) {
+
+            $response =
+                [
+                    'status' => 200,
+                    'message' => "Added Sucessfully Done!!",
+                    'error' => false
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
 
     }
 
