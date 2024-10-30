@@ -1,5 +1,6 @@
 <?php
 namespace App\Controllers;
+use App\Models\BuildingAssignAdminModel;
 use App\Models\EmployeeNoticeModel;
 use App\Models\MeetingModel;
 use App\Models\OwnerNoticeModel;
@@ -159,6 +160,54 @@ class OthersController extends BaseController
         ];
 
         $saveData = $OwnerNoticeModel->save($data);
+        if ($saveData) {
+
+            $response =
+                [
+                    'status' => 200,
+                    'message' => "Added Sucessfully Done!!",
+                    'error' => false
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+    }
+    //Assign Building
+    public function AddBuildingAdmin()
+    {
+        $BuildingAssignAdminModel = new BuildingAssignAdminModel();
+        $data = $this->request->getJSON();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+        if ($data->photo == null) {
+            $photo = '';
+        } else {
+            $img = file_get_contents($data->photo);
+            // Encode the image string data into base64
+            $imgEncode = base64_encode($img);
+            $photo = $imgEncode;
+        }
+
+        $data = [
+            'name' => $data->name,
+            'email' => $data->email,
+            'contact' => $data->contact,
+            'password' => md5($data->password),
+            'assign_bulding_id' => $data->buldingId,
+            'photo' => $photo,
+            'building_id' => $buildingId,
+            'company_id' => $companyID,
+        ];
+
+        $saveData = $BuildingAssignAdminModel->save($data);
         if ($saveData) {
 
             $response =
