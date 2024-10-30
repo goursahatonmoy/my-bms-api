@@ -6,6 +6,7 @@ use App\Models\BuildingMantenceCostModel;
 use App\Models\OwnerUnitFundModel;
 use App\Models\UnitComplainModel;
 use App\Models\UnitRentModel;
+use App\Models\UnitVisitorModel;
 use CodeIgniter\Controller;
 use \Firebase\JWT\JWT;
 use App\Models\BuildingModel;
@@ -283,6 +284,54 @@ class Building extends BaseController
         ];
 
         $saveData = $UnitComplainModel->save($data);
+        if ($saveData) {
+
+            $response =
+                [
+                    'status' => 200,
+                    'message' => "Added Sucessfully Done!!",
+                    'error' => false
+                ];
+
+        } else {
+            $response =
+                [
+                    'message' => 'Faild!!',
+                    'status' => 500
+                ];
+        }
+
+        return $this->response->setJSON($response);
+
+    }
+
+    //add unit vistior
+    public function AddUnitVistor(){
+
+        $UnitVisitorModel = new UnitVisitorModel();
+        $data = $this->request->getJSON();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+        $entryDate = date("Y-m-d", strtotime($data->entryDate));
+        $inTime = date("Y-m-d h:i:s", strtotime($data->inTime));
+        $outTime = date("Y-m-d h:i:s", strtotime($data->outTime));
+
+
+        $data = [
+            'building_id' => $buildingId,
+            'floor_id' => $data->floorNo,
+            'unit_id' => $data->unitNo,
+            'entry_date' => $entryDate,
+            'name' => $data->name,
+            'mobile' => $data->mobile,
+            'address' => $data->address,
+            'in_time' => $inTime,
+            'out_time' => $outTime,
+            'company_id' => $companyID
+        ];
+
+        $saveData = $UnitVisitorModel->save($data);
         if ($saveData) {
 
             $response =
