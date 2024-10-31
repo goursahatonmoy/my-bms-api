@@ -26,6 +26,7 @@ class Tenant extends BaseController
         $get_current_datetime = date("Y-m-d h:i:s");
 
         $tenantModel = new TenantModel();
+        $unitModel = new UnitModel();
         if ($data->photo == null) {
             $image = '';
         } else {
@@ -33,7 +34,7 @@ class Tenant extends BaseController
         }
 
         $issueDate = date("Y-m-d", strtotime($data->issueDate));
-
+        $unitData = $unitModel->where('id', $data->unitId)->where('floor_id', $data->floorId)->where('building_id', $buildingId)->where('company_id', $companyID)->first();
 
         $dataArr = [
             'tenant_name' => $data->tenantName,
@@ -56,9 +57,6 @@ class Tenant extends BaseController
 
         ];
         $saveData = $tenantModel->save($dataArr);
-
-        $unitModel = new UnitModel();
-        $unitData = $unitModel->where('id', $data->unitId)->where('floor_id', $data->floorId)->where('building_id', $buildingId)->where('company_id', $companyID)->first();
 
         $data = [
             'is_tenant' => '1',
