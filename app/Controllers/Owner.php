@@ -29,14 +29,14 @@ class Owner extends BaseController
         $buildingId = $session->get('buildingId');
         $get_current_datetime = date("Y-m-d h:i:s");
         $ownerModel = new OwnerModel();
-        if ($data->photo == null) {
-            $image = '';
-        } else {
-            $img = file_get_contents($data->photo);
-            // Encode the image string data into base64
-            $imgEncode = base64_encode($img);
-            $image = $imgEncode;
-        }
+        // if ($data->photo == null) {
+        //     $image = '';
+        // } else {
+        //     $img = file_get_contents($data->photo);
+        //     // Encode the image string data into base64
+        //     $imgEncode = base64_encode($img);
+        //     $image = $imgEncode;
+        // }
 
         $datas = [
             'owner_name' => $data->ownerName,
@@ -45,7 +45,7 @@ class Owner extends BaseController
             'contact_no' => $data->contactNo,
             'present_address' => $data->presentAddress,
             'permanent_address' => $data->permanantAddress,
-            'photo' => $image,
+            'photo' => $data->photo,
             'company_id' => $companyID,
             'building_id' => $buildingId
 

@@ -26,14 +26,14 @@ class BuildingEmployee extends BaseController
         $companyID = $session->get('user_id');
         $buildingId = $session->get('buildingId');
 
-        if ($data->photo == null) {
-            $image = '';
-        } else {
-            $img = file_get_contents($data->photo);
-            // Encode the image string data into base64
-            $imgEncode = base64_encode($img);
-            $image = $imgEncode;
-        }
+        // if ($data->photo == null) {
+        //     $image = '';
+        // } else {
+        //     $img = file_get_contents($data->photo);
+        //     // Encode the image string data into base64
+        //     $imgEncode = base64_encode($img);
+        //     $image = $imgEncode;
+        // }
 
         $joinningDate = date("Y-m-d", strtotime($data->joinningDate));
         $endingDate = date("Y-m-d", strtotime($data->endingDate));
@@ -52,7 +52,7 @@ class BuildingEmployee extends BaseController
             'ending_date' => $endingDate,
             'salary_per_month' => $data->salaryPerMonth,
             'status' => $data->status,
-            'photo' => $image,
+            'photo' => $data->photo,
             'company_id' => $companyID,
             'building_id' => $buildingId
 

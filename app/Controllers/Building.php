@@ -41,14 +41,14 @@ class Building extends BaseController
         $companyName = $data->companyName;
         $companyPhoneNo = $data->companyPhoneNo;
         $companyAddress = $data->companyAddress;
-        if ($data->photo == null) {
-            $photo = '';
-        } else {
-            $img = file_get_contents($data->photo);
-            // Encode the image string data into base64
-            $imgEncode = base64_encode($img);
-            $photo = $imgEncode;
-        }
+        // if ($data->photo == null) {
+        //     $photo = '';
+        // } else {
+        //     $img = file_get_contents($data->photo);
+        //     // Encode the image string data into base64
+        //     $imgEncode = base64_encode($img);
+        //     $photo = $imgEncode;
+        // }
         $buildingRules = $data->buildingRules;
         $status = $data->status;
         $session = service('session');
@@ -75,7 +75,7 @@ class Building extends BaseController
             'company_name' => $companyName,
             'company_mobile' => $companyPhoneNo,
             'company_address' => $companyAddress,
-            'photo' => $photo,
+            'photo' => $data->photo,
             'building_rules' => $buildingRules,
             'status' => $status,
             'company_id' => $companyID
@@ -507,14 +507,14 @@ class Building extends BaseController
         $companyID = $session->get('user_id');
         $buildingId = $session->get('buildingId');
 
-        if ($data->photo == null) {
-            $photo = '';
-        } else {
-            $img = file_get_contents($data->photo);
-            // Encode the image string data into base64
-            $imgEncode = base64_encode($img);
-            $photo = $imgEncode;
-        }
+        // if ($data->photo == null) {
+        //     $photo = '';
+        // } else {
+        //     $img = file_get_contents($data->photo);
+        //     // Encode the image string data into base64
+        //     $imgEncode = base64_encode($img);
+        //     $photo = $imgEncode;
+        // }
 
         $joiningDate = date("Y-m-d", strtotime($data->joiningDate));
         $endingDate = date("Y-m-d", strtotime($data->endingDate));
@@ -532,7 +532,7 @@ class Building extends BaseController
             'joining_date' => $joiningDate,
             'ending_date' => $endingDate,
             'status' => $data->status,
-            'photo' => $photo,
+            'photo' => $data->photo,
             'company_id' => $companyID,
 
 
