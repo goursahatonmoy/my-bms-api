@@ -1,6 +1,7 @@
 <?php
 namespace App\Controllers;
 use App\Models\TenantModel;
+use App\Models\UnitModel;
 use CodeIgniter\Controller;
 use \Firebase\JWT\JWT;
 use CodeIgniter\API\ResponseTrait;
@@ -22,6 +23,7 @@ class Tenant extends BaseController
         $data = $this->request->getJSON();
         $companyID = $this->session->get('user_id');
         $buildingId = $this->session->get('buildingId');
+        $get_current_datetime = date("Y-m-d h:i:s");
 
         $tenantModel = new TenantModel();
         if ($data->photo == null) {
@@ -54,6 +56,16 @@ class Tenant extends BaseController
 
         ];
         $saveData = $tenantModel->save($dataArr);
+
+        $unitModel = new UnitModel();
+        $unitData = $unitModel->where('id', $data->unitId)->where('floor_id', $data->floorId)->where('building_id', $buildingId)->where('company_id', $companyID)->first();
+
+        $data = [
+            'is_tenant' => '1',
+            'updated_at' => $get_current_datetime
+
+        ];
+        $unitModel->update($unitData['id'], $data);
 
         if (isset($saveData)) {
             $response =
