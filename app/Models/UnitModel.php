@@ -20,6 +20,8 @@ class UnitModel extends Model
         $this->select('iatl_units.building_id as buildingId');
         $this->select('iatl_units.id as unitId');
         $this->select('iatl_units.unit_name as unitNo');
+        $this->select('iatl_units.is_owner as isOwner');
+        $this->select('iatl_units.is_tenant as isTenant');
         $this->select('iatl_floor.id  as floorId');
         $this->select('iatl_floor.floor_no as floorNo');
         $result = $this->findAll();
