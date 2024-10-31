@@ -60,6 +60,8 @@ class Owner extends BaseController
             // die();
             for ($i = 0; sizeof($ownerUnits) > $i; $i++) {
                 $OwnerUnitsModel = new OwnerUnitsModel();
+                $unitModel = new UnitModel();
+                $unitData = $unitModel->where('id', $ownerUnits[$i]->unitId)->where('floor_id', $ownerUnits[$i]->floorId)->where('building_id', $buildingId)->where('company_id', $companyID)->first();
 
                 $data = [
                     'owner_id' => $insertedId,
@@ -70,6 +72,13 @@ class Owner extends BaseController
 
                 ];
                 $OwnerUnitsModel->save($data);
+
+                $data = [
+                    'is_owner' => '1',
+                    'updated_at' => $get_current_datetime
+
+                ];
+                $unitModel->update($unitData['id'], $data);
 
             }
 
