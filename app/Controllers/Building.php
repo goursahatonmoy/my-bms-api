@@ -4,6 +4,7 @@ use App\Models\BuildingDepositModel;
 use App\Models\BuildingMaintenanceModel;
 use App\Models\BuildingMantenceCostModel;
 use App\Models\OwnerUnitFundModel;
+use App\Models\TenantModel;
 use App\Models\UnitComplainModel;
 use App\Models\UnitRentModel;
 use App\Models\UnitVisitorModel;
@@ -418,21 +419,20 @@ class Building extends BaseController
     //renter list
     public function renterList()
     {
-        $unitRentModel = new UnitRentModel();
+        $TenantModel = new TenantModel();
         $session = service('session');
         $companyID = $session->get('user_id');
         $buildingId = $session->get('buildingId');
 
-        $saveData = $unitRentModel->get_renter_list($companyID, $buildingId);
-        // var_dump($saveData->getLastQuery());
-        // die();
+       $returnData = $TenantModel->allTenant($companyID,$buildingId);
+       
 
         // if ($saveData) {
 
         $response =
             [
                 'status' => 200,
-                'data' => $saveData
+                'data' => $returnData
             ];
 
         // } else {
