@@ -116,6 +116,26 @@ class Building extends BaseController
 
         return $this->response->setJSON($response);
     }
+    //all building
+    public function allBuildingList()
+    {
+        $BuildingModel = new BuildingModel();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+
+       $returnData = $BuildingModel->allBuilding($companyID,$buildingId);
+       
+        $response =
+            [
+                'status' => 200,
+                'data' => $returnData
+            ];
+
+        return $this->response->setJSON($response);
+
+
+    }
     //Create Floor
     public function createFloor()
     {

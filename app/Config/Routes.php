@@ -31,6 +31,8 @@ $routes->post('floor-create', "Floor::createFloor", ['filter' => 'authFilter']);
 
 //BUILDING
 $routes->post('add-new-building', "Building::createBuilding", ['filter' => 'authFilter']);
+$routes->get('all-buildings-list', "Building::allBuildingList", ['filter' => 'authFilter']);
+
 $routes->post('rent-collection/add-rent', "Building::addRent", ['filter' => 'authFilter']);
 $routes->get('rent-collection/renter_list', "Building::renterList", ['filter' => 'authFilter']);
 $routes->post('maintenance-cost/add-maintenance-cost', "Building::maintenanceCost", ['filter' => 'authFilter']);
@@ -53,6 +55,8 @@ $routes->post('visitor/add-visitor', "Building::AddUnitVistor", ['filter' => 'au
 //owner-information/add-owner
 $routes->post('owner-information/add-owner', "Owner::addOwner", ['filter' => 'authFilter']);
 $routes->post('owner-utility/add-owner-utility', "Owner::ownerUtility", ['filter' => 'authFilter']);
+$routes->get('owner-information/owners-list', "Owner::allOwnerList", ['filter' => 'authFilter']);
+
 //tenant-information/add-tenant
 $routes->post('tenant-information/add-tenant', "Tenant::addTenant", ['filter' => 'authFilter']);
 
@@ -68,8 +72,14 @@ $routes->post('notice-board/add-employee-notice', "OthersController::AddEmployee
 $routes->post('notice-board/add-owner-notice', "OthersController::AddOwnerNotice", ['filter' => 'authFilter']);
 $routes->post('settings/admin-setup', "OthersController::AddBuildingAdmin", ['filter' => 'authFilter']);
 $routes->post('settings/bill-type-add', "OthersController::AddBillType", ['filter' => 'authFilter']);
+$routes->get('billType-list-all', "OthersController::allBillType", ['filter' => 'authFilter']);
+
 $routes->post('settings/utility-bill', "OthersController::AddUtilityBill", ['filter' => 'authFilter']);
+$routes->get('utility-bills', "OthersController::allUtilityBill", ['filter' => 'authFilter']);
+
 $routes->post('settings/management-member-type', "OthersController::AddMemberType", ['filter' => 'authFilter']);
+$routes->get('management-member-type-all', "OthersController::allMemberType", ['filter' => 'authFilter']);//get all floor
+
 $routes->post('settings/email', "OthersController::EmailSetup", ['filter' => 'authFilter']);
 $routes->post('settings/sms', "OthersController::SmsSetup", ['filter' => 'authFilter']);
 

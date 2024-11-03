@@ -102,6 +102,26 @@ class Owner extends BaseController
 
 
     }
+    //all owner
+    public function allOwnerList()
+    {
+        $OwnerModel = new OwnerModel();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+
+       $returnData = $OwnerModel->allOwner($companyID,$buildingId);
+       
+        $response =
+            [
+                'status' => 200,
+                'data' => $returnData
+            ];
+
+        return $this->response->setJSON($response);
+
+
+    }
 
     public function ownerUtility()
     {

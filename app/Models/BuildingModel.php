@@ -20,4 +20,14 @@ class BuildingModel extends Model
 
     }
 
+    public function allBuilding($companyID,$buildingId)
+    {
+        $this->where('iatl_building.company_id', $companyID);
+        // $this->where('iatl_building.building_id', $buildingId);
+        $this->select('iatl_building.*');
+        $result = $this->findAll();
+        return $result;
+
+    }
+
 }

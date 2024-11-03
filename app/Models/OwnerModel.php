@@ -11,4 +11,14 @@ class OwnerModel extends Model
 
 
 
+    public function allOwner($companyID,$buildingId)
+    {
+        $this->where('iatl_owner.company_id', $companyID);
+        // $this->where('iatl_owner.building_id', $buildingId);
+        $this->select('iatl_owner.*');
+        $result = $this->findAll();
+        return $result;
+
+    }
+
 }

@@ -269,6 +269,27 @@ class OthersController extends BaseController
         return $this->response->setJSON($response);
     }
 
+    //all billt type
+    public function allBillType()
+    {
+        $BillTypeModel = new BillTypeModel();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+
+        $returnData = $BillTypeModel->allBillType($companyID, $buildingId);
+
+        $response =
+            [
+                'status' => 200,
+                'data' => $returnData
+            ];
+
+        return $this->response->setJSON($response);
+
+
+    }
+
     //add utility bill
     public function AddUtilityBill()
     {
@@ -306,6 +327,28 @@ class OthersController extends BaseController
         return $this->response->setJSON($response);
     }
 
+    //all utility bill
+
+    public function allUtilityBill()
+    {
+        $UtilityBillSettingModel = new UtilityBillSettingModel();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+
+        $returnData = $UtilityBillSettingModel->allUtilityBill($companyID, $buildingId);
+
+        $response =
+            [
+                'status' => 200,
+                'data' => $returnData
+            ];
+
+        return $this->response->setJSON($response);
+
+
+    }
+
     //add member type
     public function AddMemberType()
     {
@@ -340,6 +383,26 @@ class OthersController extends BaseController
         }
 
         return $this->response->setJSON($response);
+    }
+    //all member
+    public function allMemberType()
+    {
+        $ManagementTypeModel = new ManagementTypeModel();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+
+        $returnData = $ManagementTypeModel->allMemberType($companyID, $buildingId);
+
+        $response =
+            [
+                'status' => 200,
+                'data' => $returnData
+            ];
+
+        return $this->response->setJSON($response);
+
+
     }
 
     //add email setup
