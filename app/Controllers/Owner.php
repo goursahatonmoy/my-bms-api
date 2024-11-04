@@ -110,15 +110,78 @@ class Owner extends BaseController
         $companyID = $session->get('user_id');
         $buildingId = $session->get('buildingId');
 
-       $returnData = $OwnerModel->allOwner($companyID,$buildingId);
-       
-        $response =
-            [
-                'status' => 200,
-                'data' => $returnData
-            ];
+       $returnOwnerData = $OwnerModel->allOwner($companyID,$buildingId);
+        // print_r(($returnOwnerData[1]['id']));
+        // die();
+     
 
+        for($i = 0; sizeof($returnOwnerData) > $i; $i++){
+
+        //    $ownerId =  82;
+         $ownerId = $returnOwnerData[$i]['id'];
+        //  var_dump($returnOwnerData[$i]['id']);
+        //  die();
+           $getOwnerDetails = $OwnerModel->findOwner($companyID,$ownerId);
+           $returnOwnerDetails = $OwnerModel->ownerUnitDetails($companyID,$ownerId);
+
+        //    $resultId[] = $getOwnerDetails['id'];
+        //    $resultName[] = $getOwnerDetails['owner_name'];
+        //    $result[] = $returnOwnerDatad;
+
+        $storeData [] = ['ownerId' => $getOwnerDetails['id'],
+                'ownerName' => $getOwnerDetails['owner_name'],
+                'ownerEmail' => $getOwnerDetails['email'],
+                'ownerContactNo' => $getOwnerDetails['contact_no'],
+                // 'ownerPhoto' => $getOwnerDetails['photo'],
+                'ownerBuildingId' => $getOwnerDetails['building_id'],
+                'ownerCompanyNo' => $getOwnerDetails['company_id'],
+                'ownerDetails' => $returnOwnerDetails
+        ];
+        // foreach($returnOwnerData as $data){
+            $response =
+           [
+               'status' => 200,
+               'data' =>
+                $storeData
+                
+           ];
+
+        //    continue;
+
+        // }
+           
+
+        // var_dump($getOwnerDetails['owner_name']);
+        // die();
+           
+            
+
+        }
+
+        
         return $this->response->setJSON($response);
+
+        
+
+        // print_r($getOwnerDetails);
+        // die();
+
+        
+
+        
+       
+        // $response =
+        //     [
+        //         'status' => 200,
+        //         'data' => $getOwnerDetails
+                   
+                        
+
+                       
+                 
+        //     ];
+
+        // return $this->response->setJSON($response);
 
 
     }
