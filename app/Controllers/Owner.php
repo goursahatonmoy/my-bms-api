@@ -132,7 +132,7 @@ class Owner extends BaseController
                 'ownerName' => $getOwnerDetails['owner_name'],
                 'ownerEmail' => $getOwnerDetails['email'],
                 'ownerContactNo' => $getOwnerDetails['contact_no'],
-                // 'ownerPhoto' => $getOwnerDetails['photo'],
+                'ownerPhoto' => $getOwnerDetails['photo'],
                 'ownerBuildingId' => $getOwnerDetails['building_id'],
                 'ownerCompanyNo' => $getOwnerDetails['company_id'],
                 'ownerDetails' => $returnOwnerDetails
