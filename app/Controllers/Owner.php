@@ -102,7 +102,7 @@ class Owner extends BaseController
 
 
     }
-    //all owner
+    //company all owner details
     public function allOwnerList()
     {
         $OwnerModel = new OwnerModel();
