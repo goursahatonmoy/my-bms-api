@@ -83,8 +83,8 @@ $routes->get('management-member-type-all', "OthersController::allMemberType", ['
 $routes->post('settings/email', "OthersController::EmailSetup", ['filter' => 'authFilter']);
 $routes->post('settings/sms', "OthersController::SmsSetup", ['filter' => 'authFilter']);
 
-//dashboardgg
-$routes->get('dashbaord',"Dashboard::index",['filter' => 'authFilter']);
+//dashboard
+$routes->get('dashboard',"Dashboard::index",['filter' => 'authFilter']);
 
 
 
