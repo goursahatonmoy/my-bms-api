@@ -1,5 +1,6 @@
 <?php
 namespace App\Controllers;
+use App\Models\BuildingDepositModel;
 use App\Models\BuildingMaintenanceModel;
 use App\Models\BuildingMantenceCostModel;
 use App\Models\DashboardModel;
@@ -97,6 +98,26 @@ class Dashboard extends BaseController
                 'totalComplain' => $totalComplain['id']
             ]
              
+        ];
+        return $this->response->setJSON($response);
+
+    }
+
+    //Dashboard monthly deposit graph
+    public function getMonthlyDeposit(){
+        $dashboardModel = new DashboardModel();
+        $BuildingDepositModel = new BuildingDepositModel();
+        $session = service('session');
+        $companyID = $session->get('user_id');
+        $buildingId = $session->get('buildingId');
+
+        $curerentMonth = date("F");
+        $getCurrentMonthDeposit = $BuildingDepositModel->select('bill_month,total_amount,payment_date')->where('company_id',$companyID)->where('building_id',$buildingId)->where('bill_month',$curerentMonth)->findAll();
+
+        $response = [
+            'status' => 200,
+            'data'=> $getCurrentMonthDeposit
+
         ];
         return $this->response->setJSON($response);
 

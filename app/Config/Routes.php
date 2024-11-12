@@ -85,6 +85,7 @@ $routes->post('settings/sms', "OthersController::SmsSetup", ['filter' => 'authFi
 
 //dashboard
 $routes->get('dashboard',"Dashboard::index",['filter' => 'authFilter']);
+$routes->get("dashboard/monthly-deposit-graph","Dashboard::getMonthlyDeposit",['filter' => 'authFilter']);
 
 
 

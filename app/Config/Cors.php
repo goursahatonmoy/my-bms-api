@@ -26,7 +26,7 @@ class Cors extends BaseConfig
      *  }
      */
     public array $default = [
-        'allowedOrigins'         => ['http://localhost:5173'], // Allowed origin
+        'allowedOrigins'         => ['*'], // Allowed origin
         'allowedOriginsPatterns' => [],
         'supportsCredentials'    => true, // Allow sending credentials
         'Credentials'            =>true,
