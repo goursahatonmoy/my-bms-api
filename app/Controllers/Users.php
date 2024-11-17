@@ -9,12 +9,12 @@ class Users extends BaseController
     public function __construct()
     {
         header("Access-Control-Allow-Origin: *");
-        header("Access-Control-Allow-Methods: GET, POST, OPTIONS, PUT, DELETE");
-        header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With, Accept, X-Pagination-Page");
+        header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+        header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding");
         header("Access-Control-Allow-Credentials: true");
         header('Content-type: application/json');
     } 
-    use ResponseTrait;
+    // use ResponseTrait;
     public function index($companyId=15)
     {
         $users = new LoginModel();
