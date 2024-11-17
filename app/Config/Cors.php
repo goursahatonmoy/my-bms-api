@@ -18,22 +18,19 @@ class Cors extends BaseConfig
      *      allowedOrigins: list<string>,
      *      allowedOriginsPatterns: list<string>,
      *      supportsCredentials: bool,
-     *      Credentials: bool,
      *      allowedHeaders: list<string>,
      *      exposedHeaders: list<string>,
      *      allowedMethods: list<string>,
      *      maxAge: int,
      *  }
      */
-    public array $default = [
-        'allowedOrigins'         => ['*'], // Allowed origin
-        'allowedOriginsPatterns' => [],
-        'supportsCredentials'    => true, // Allow sending credentials
-        'Credentials'            =>true,
-        'allowedHeaders'         => ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
-        'exposedHeaders'         => [],
-        'allowedMethods'         => ['GET', 'POST', 'OPTIONS', 'PUT', 'DELETE'],
-        'maxAge'                 => 0,
+  public array $default = [
+    'allowedOrigins'         => ['*'], // Change to specific origins for better security
+    'allowedOriginsPatterns' => [],
+    'supportsCredentials'    => true,
+    'allowedHeaders'         => ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'X-Pagination-Page', 'X-Pagination-Total'], // Add pagination headers if used
+    'exposedHeaders'         => ['X-Pagination-Page', 'X-Pagination-Total'], // Expose pagination headers
+    'allowedMethods'         => ['GET', 'POST', 'OPTIONS', 'PUT', 'DELETE'],
+    'maxAge'                 => 0,
     ];
-
 }
