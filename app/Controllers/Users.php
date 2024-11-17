@@ -15,7 +15,7 @@ class Users extends BaseController
         header('Content-type: application/json');
     } 
     // use ResponseTrait;
-    public function index($companyId=15)
+    public function indexxx($companyId=15)
     {
         $users = new LoginModel();
         // $companyId = 1;
