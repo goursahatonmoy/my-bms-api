@@ -14,12 +14,12 @@ class Users extends BaseController
         header("Access-Control-Allow-Credentials: true");
         header('Content-type: application/json');
     }
-    use ResponseTrait;
-    public function index($companyId)
+    // use ResponseTrait;
+    public function index($companyId=15)
     {
         $users = new LoginModel();
         // $companyId = 1;
-        $userList = $users->where('company_id', $companyId)->findAll();
+        $userList = $users->where('company_id', 1)->findAll();
 
         if (isset($userList)) {
             return $this->response->setJSON($userList);

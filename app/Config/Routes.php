@@ -24,7 +24,7 @@ $routes->get("login-user/bulding-info", "Login::buildingInfo", ['filter' => 'aut
 $routes->get("logout/(:num)", "Logout::index/$1", ['filter' => 'authFilter']);
 
 //USERS
-$routes->get("users/(:num)", "Users::index/$1", ['filter' => 'authFilter']);
+$routes->get("users", "Users::index");
 
 //FLOOR
 $routes->post('floor-create', "Floor::createFloor", ['filter' => 'authFilter']);

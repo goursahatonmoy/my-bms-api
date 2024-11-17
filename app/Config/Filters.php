@@ -32,7 +32,7 @@ class Filters extends BaseConfig
      */
     public array $globals = [
         'before' => [
-            'authFilter' => ['except' => ['login', 'welcome', 'number-verification', 'registration']],
+            'authFilter' => ['except' => ['login', 'welcome', 'number-verification', 'registration','users']],
             'cors', // Apply CORS filter globally
         ],
         'after' => [
