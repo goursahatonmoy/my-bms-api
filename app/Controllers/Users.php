@@ -19,7 +19,7 @@ class Users extends BaseController
     {
         $users = new LoginModel();
         // $companyId = 1;
-        $userList = $users->where('company_id', 1)->findAll();
+        $userList = $users->where('company_id', 2)->findAll();
 
         if (isset($userList)) {
             return $this->response->setJSON($userList);
