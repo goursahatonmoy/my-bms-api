@@ -6,6 +6,7 @@
  *---------------------------------------------------------------
  */
 header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Credentials: true');
 header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With, Accept, X-Pagination-Page");
 header("Access-Control-Allow-Methods: GET, POST, OPTIONS, PUT, DELETE");
 header('Content-type: application/json');
