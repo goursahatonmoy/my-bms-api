@@ -5,7 +5,7 @@
 # custom .env files, and contains most of the possible settings
 # available in a default install.
 #
-# By default, all of the settings are commented out. If you want
+# By default, all of the settings are commented out. If you wantt
 # to override the setting, you must un-comment it by removing the '#'
 # at the beginning of the line.
 #--------------------------------------------------------------------

@@ -26,6 +26,8 @@ class Login extends BaseController
         // echo $id = $this->input->post('productDetails');
         // $datad = json_encode($data);
         $data = json_decode($data);
+       // var_dump($data);
+       // die();
         $email = $data->email;
         $userPass = $data->user_pass;
         $loginModel = new LoginModel();
