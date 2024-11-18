@@ -24,7 +24,7 @@ class Building extends BaseController
         header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
         header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding");
         header('Content-type: application/json');
-        header("Access-Control-Allow-Credentials: true"); // Allow credentials 
+        // header("Access-Control-Allow-Credentials: true"); // Allow credentials 
     }
     use ResponseTrait;
     //Create Building
