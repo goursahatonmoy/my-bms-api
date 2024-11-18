@@ -9,14 +9,14 @@ use CodeIgniter\API\ResponseTrait;
 class Login extends BaseController
 {
     use ResponseTrait;
-    // public function __construct()
-    // {
-    //     header("Access-Control-Allow-Origin: *");
-    //     header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
-    //     header("Access-Control-Allow-Headers: Access-Control-Allow-Headers:X-API-KEY, Origin, X-Requested-With, Content-Type, Accept, Access-Control-Request-Method");
-    //     header("Access-Control-Allow-Credentials: true");
-    //     header('Content-type: application/json');
-    // }
+    public function __construct()
+    {
+        header("Access-Control-Allow-Origin: *");
+        header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+        header("Access-Control-Allow-Headers: Access-Control-Allow-Headers:X-API-KEY, Origin, X-Requested-With, Content-Type, Accept, Access-Control-Request-Method");
+        header("Access-Control-Allow-Credentials: true");
+        header('Content-type: application/json');
+    }
 
     //User login
     public function index()
