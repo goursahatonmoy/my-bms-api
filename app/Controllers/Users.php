@@ -10,7 +10,7 @@ class Users extends BaseController
     use ResponseTrait;
     public function __construct()
     {
-        header("Access-Control-Allow-Origin: *");
+        header("Access-Control-Allow-Origin: http://localhost:80");
         header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
         header("Access-Control-Allow-Headers: *");
         header("Access-Control-Allow-Credentials: true");
