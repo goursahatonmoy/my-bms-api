@@ -9,23 +9,26 @@ use CodeIgniter\API\ResponseTrait;
 class Login extends BaseController
 {
     use ResponseTrait;
-    public function __construct()
-    {
-        header("Access-Control-Allow-Origin: http://localhost:5173");
-        header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
-        header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding");
-        header("Access-Control-Allow-Credentials: true");
-        header('Content-type: application/json');
-    }
+    // public function __construct()
+    // {
+    //     header("Access-Control-Allow-Origin: *");
+    //     header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+    //     header("Access-Control-Allow-Headers: Access-Control-Allow-Headers:X-API-KEY, Origin, X-Requested-With, Content-Type, Accept, Access-Control-Request-Method");
+    //     header("Access-Control-Allow-Credentials: true");
+    //     header('Content-type: application/json');
+    // }
 
     //User login
     public function index()
     {
 
-        $data = file_get_contents('php://input'); //outputs nothing
+        // $data = file_get_contents('php://input'); //outputs nothing
         // echo $id = $this->input->post('productDetails');
         // $datad = json_encode($data);
-        $data = json_decode($data);
+        // $data = json_decode($data);
+       // var_dump($data);
+       // die();
+        $data = $this->request->getJSON(); 
         $email = $data->email;
         $userPass = $data->user_pass;
         $loginModel = new LoginModel();
