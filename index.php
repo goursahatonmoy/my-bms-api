@@ -6,10 +6,10 @@
  *---------------------------------------------------------------
  */
 header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Headers:*');
-header('Access-Control-Allow-Methods: GET, POST, OPTIONS, PUT, DELETE');
-header('Content-type: application/json,,text/*;q=0.99');
-// header('Access-Control-Allow-Credentials: true');
+header("Access-Control-Allow-Headers:Content-Type, Authorization, X-Requested-With, Accept, X-Pagination-Page, X-Pagination-Total");
+header("Access-Control-Allow-Methods: GET, POST, OPTIONS, PUT, DELETE");
+header('Content-type: application/json');
+header("Access-Control-Allow-Credentials: true");
 $method = $_SERVER['REQUEST_METHOD'];
 if($method == "OPTIONS") {
 die();
