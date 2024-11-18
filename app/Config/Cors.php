@@ -25,7 +25,7 @@ class Cors extends BaseConfig
      *  }
      */
   public array $default = [
-    'allowedOrigins'         => ['*'], // Change to specific origins for better security
+    'allowedOrigins'         => ['http://localhost:80'], // Change to specific origins for better security
     'supportsCredentials'    => true,
     'allowedHeaders'         => ['*'], // Add pagination headers if used
     'exposedHeaders'         => ['X-Pagination-Page', 'X-Pagination-Total'], // Expose pagination headers
