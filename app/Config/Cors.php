@@ -27,7 +27,7 @@ class Cors extends BaseConfig
   public array $default = [
     'allowedOrigins'         => ['*'], // Change to specific origins for better security
     'supportsCredentials'    => true,
-    'allowedHeaders'         => ['X-API-KEY, Origin, X-Requested-With, Content-Type, Accept, Access-Control-Request-Method'], // Add pagination headers if used
+    'allowedHeaders'         => ['*'], // Add pagination headers if used
     'exposedHeaders'         => ['X-Pagination-Page', 'X-Pagination-Total'], // Expose pagination headers
     'allowedMethods'         => ['GET', 'POST', 'OPTIONS', 'PUT', 'DELETE'],
     'maxAge'                 => 0,
