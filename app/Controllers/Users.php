@@ -20,7 +20,7 @@ class Users extends BaseController
         die();
         }
     } 
-    public function index($companyId=15)
+    public function index()
     {
         $users = new LoginModel();
         // $companyId = 1;
