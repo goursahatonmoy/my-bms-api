@@ -6,20 +6,15 @@ use \Firebase\JWT\JWT;
 use CodeIgniter\API\ResponseTrait;
 class Users extends BaseController
 {
-   
-    use ResponseTrait;
-    public function __construct()
-    {
-        header('Access-Control-Allow-Origin: *');
-        header("Access-Control-Allow-Headers:X-API-KEY, Origin, X-Requested-With, Content-Type, Accept, Access-Control-Request-Method");
-        header("Access-Control-Allow-Methods: GET, POST, OPTIONS, PUT, DELETE");
-        header('Content-type: application/json,,text/*;q=0.99');
-        header('Access-Control-Allow-Credentials: true');
-        $method = $_SERVER['REQUEST_METHOD'];
-        if($method == "OPTIONS") {
-        die();
-        }
-    } 
+    // public function __construct()
+    // {
+    //     header("Access-Control-Allow-Origin: *");
+    //     header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+    //     header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding");
+    //     header("Access-Control-Allow-Credentials: true");
+    //     header('Content-type: application/json,,text/*;q=0.99');
+    // } 
+    // use ResponseTrait;
     public function index($companyId=15)
     {
         $users = new LoginModel();
