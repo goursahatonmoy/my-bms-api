@@ -5,7 +5,12 @@
  * CHECK PHP VERSION
  *---------------------------------------------------------------
  */
-header('Access-Control-Allow-Origin: *');
+$orgins['url'] = ((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != "off") ? "https" : "http");
+$orgins['url'] .= "://".$_SERVER['HTTP_HOST'];
+$orgins['url'] .= str_replace(basename($_SERVER['SCRIPT_NAME']),"",$_SERVER['SCRIPT_NAME']);
+$allowOrigin = $orgins['url'];
+
+header("Access-Control-Allow-Origin: $allowOrigin");
 header("Access-Control-Allow-Headers: X-API-KEY, Origin, X-Requested-With, Content-Type, Accept, Access-Control-Request-Method");
 header("Access-Control-Allow-Methods: GET, POST, OPTIONS, PUT, DELETE");
 header('Content-type: application/json');
